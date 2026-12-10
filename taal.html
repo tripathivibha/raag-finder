@@ -88,7 +88,7 @@
   <header>
     <p class="eyebrow">Hindustani Rhythm</p>
     <h1>Taal Lab</h1>
-    <p class="sub">Pick a taal to see its matras, vibhag (clap structure) and theka bols — then generate <b>dugun / tigun / chaugun</b> layakari and play a click-track to practice along. <a href="./index.html">← Raag Finder</a></p>
+    <p class="sub">Pick a taal to see its matras, vibhag (clap structure) and theka bols — then generate <b>dugun / tigun / chaugun</b> layakari and play synthesized <b>tabla / pakhawaj</b> to practice along. <a href="./index.html">← Raag Finder</a> · <a href="./parichay.html">Raag Parichay →</a></p>
   </header>
 
   <section class="card">
@@ -287,19 +287,36 @@ function stroke(ctx,bol,when,o){
   const closed=/^(ka|kat|kta|kit|tir|trkt|tita|kata|gadi|gina|ke|te)/.test(b);
   const ring=/^(na|ta|tin|tu|tun|din|dhin|dhi|dha)/.test(b);
   if(closed){
-    _noise(ctx,when,tabla?0.05:0.07, tabla?1500:850, tabla?2.5:1.8, 0.16*L);  // closed slap "kit/ka"
+    _noise(ctx,when, tabla?0.04:0.075, tabla?1900:760, tabla?3.5:1.6, (tabla?0.17:0.20)*L);
   } else if(ring){
     const open=/tin|dhin|din/.test(b);
-    const f=tabla?320:205, dur=tabla?(open?0.34:0.15):(open?0.30:0.20);
-    _tone(ctx,when,f,f,dur,0.30*L,"sine");
-    _tone(ctx,when,f*2.76,f*2.76,dur*0.55,0.10*L,"sine");            // inharmonic ring
-    if(tabla)_tone(ctx,when,f*5.2,f*5.2,dur*0.28,0.045*L,"sine");
-    _noise(ctx,when,0.012,f*4,2,0.10*L);                             // attack "chik"
+    if(tabla){                                           // brighter + warmer tabla
+      const f=340, dur=open?0.40:0.16;
+      _tone(ctx,when,f,f,dur,0.27*L,"sine");
+      _tone(ctx,when,f*2.80,f*2.80,dur*0.60,0.13*L,"sine");          // metallic ring
+      _tone(ctx,when,f*5.30,f*5.30,dur*0.33,0.07*L,"sine");          // bright shimmer
+      _tone(ctx,when,f*7.80,f*7.80,dur*0.18,0.035*L,"sine");
+      _tone(ctx,when,f*0.5, f*0.5, dur*0.50,0.06*L,"sine");          // warmth (sub-octave)
+      _noise(ctx,when,0.010,f*5,2.5,0.13*L);                         // crisp attack "chik"
+    } else {                                             // darker, woodier pakhawaj ring
+      const f=200, dur=open?0.34:0.22;
+      _tone(ctx,when,f,f,dur,0.30*L,"sine");
+      _tone(ctx,when,f*2.1,f*2.1,dur*0.50,0.09*L,"triangle");
+      _tone(ctx,when,f*0.5,f*0.5,dur*0.70,0.13*L,"sine");            // low body
+      _noise(ctx,when,0.012,f*3,1.5,0.07*L);
+    }
   }
   if(hasBass){
-    const f0=tabla?140:95, f1=tabla?70:52, dur=tabla?0.30:0.44;
-    _tone(ctx,when,f0,f1,dur,0.42*L,"sine");                         // bayan "goong" pitch bend
-    if(!tabla)_tone(ctx,when,f0*1.9,f1*1.9,dur*0.6,0.12*L,"sine");   // pakhawaj woody mid
+    if(tabla){
+      const f0=150,f1=66,dur=0.34;
+      _tone(ctx,when,f0,f1,dur,0.40*L,"sine");                       // bayan "goong" bend
+      _tone(ctx,when,f0*2,f1*2,dur*0.50,0.08*L,"sine");              // warmth
+    } else {                                             // boomier pakhawaj bass
+      const f0=104,f1=42,dur=0.56;
+      _tone(ctx,when,f0,f1,dur,0.46*L,"sine");
+      _tone(ctx,when,f0*0.5,f1*0.5,dur*0.80,0.18*L,"sine");          // sub-boom
+      _tone(ctx,when,f0*1.9,f1*1.9,dur*0.45,0.10*L,"sine");          // woody mid
+    }
   }
 }
 function play(){

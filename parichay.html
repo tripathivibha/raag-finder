@@ -1,0 +1,664 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Raag Parichay</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#f2eee6; --card:#fffdf8; --ink:#211b2e; --muted:#6b6478;
+    --accent:#4635b1; --accent-2:#c8781b; --line:#e3ddd0; --chip:#ece7f6;
+    --good:#2f7d5b; --bad:#a4423d;
+    --shadow:0 1px 2px rgba(33,27,46,.05),0 10px 26px rgba(33,27,46,.06); color-scheme:light;
+  }
+  @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+    --bg:#14121c; --card:#1e1b29; --ink:#ecebf3; --muted:#9a93ab;
+    --accent:#9c8dff; --accent-2:#e4a44f; --line:#2d2838; --chip:#27223a;
+    --good:#58b488; --bad:#df7a74;
+    --shadow:0 1px 2px rgba(0,0,0,.3),0 12px 30px rgba(0,0,0,.3); color-scheme:dark;
+  }}
+  :root[data-theme="dark"]{
+    --bg:#14121c; --card:#1e1b29; --ink:#ecebf3; --muted:#9a93ab;
+    --accent:#9c8dff; --accent-2:#e4a44f; --line:#2d2838; --chip:#27223a;
+    --good:#58b488; --bad:#df7a74;
+    --shadow:0 1px 2px rgba(0,0,0,.3),0 12px 30px rgba(0,0,0,.3); color-scheme:dark;
+  }
+  *{box-sizing:border-box} html,body{margin:0}
+  body{background:var(--bg);color:var(--ink);line-height:1.5;
+    font-family:"IBM Plex Sans",system-ui,-apple-system,Segoe UI,Roboto,sans-serif;
+    -webkit-font-smoothing:antialiased;padding:clamp(14px,3vw,34px)}
+  .wrap{max-width:900px;margin:0 auto}
+  .mono{font-family:"IBM Plex Mono",ui-monospace,monospace}
+  header{border-bottom:3px solid var(--accent);padding-bottom:14px;margin-bottom:18px}
+  .eyebrow{font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);font-weight:600;margin:0 0 4px}
+  h1{font-family:"Fraunces",Georgia,serif;font-weight:600;font-size:clamp(1.9rem,5vw,2.7rem);margin:0}
+  .sub{color:var(--muted);font-size:.9rem;margin-top:6px;max-width:64ch}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 18px;margin:0 0 16px;box-shadow:var(--shadow)}
+  h2{font-family:"Fraunces",serif;font-weight:600;font-size:1.1rem;margin:0 0 12px;display:flex;align-items:center;gap:8px}
+  .step{font-family:"IBM Plex Mono",monospace;font-size:.7rem;font-weight:600;color:#fff;background:var(--accent);width:22px;height:22px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;flex:0 0 auto}
+  .row{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+  label{font-size:.88rem;font-weight:500}
+  select,button{font:inherit}
+  select{padding:8px 10px;border:1px solid var(--line);border-radius:9px;background:var(--card);color:var(--ink);font-weight:600}
+  button{cursor:pointer;font-weight:600;font-size:.88rem;border-radius:999px;padding:8px 14px;border:1px solid var(--accent);background:var(--card);color:var(--accent)}
+  button.primary{background:var(--accent);color:#fff}
+  button.saff{border-color:var(--accent-2);color:var(--accent-2)} button.saff.on{background:var(--accent-2);color:#fff}
+  button.play{min-width:40px} button.on{background:var(--accent);color:#fff}
+  button:disabled{opacity:.45;cursor:not-allowed}
+  button:focus-visible,select:focus-visible{outline:3px solid var(--accent-2);outline-offset:2px}
+  .pill{font-family:"IBM Plex Mono",monospace;background:var(--chip);border-radius:999px;padding:4px 11px;font-size:.82rem;font-weight:600}
+  .hint{font-size:.82rem;color:var(--muted)}
+
+  .pat{display:flex;align-items:center;gap:12px;padding:10px 0;border-top:1px solid var(--line);flex-wrap:wrap}
+  .pat:first-of-type{border-top:0}
+  .plabel{font-family:"Fraunces",serif;font-weight:600;min-width:72px}
+  .sws{display:flex;flex-wrap:wrap;gap:4px;flex:1 1 auto;min-width:200px}
+  .sw{font-family:"IBM Plex Mono",monospace;font-weight:600;font-size:1rem;padding:4px 8px;border-radius:7px;background:var(--chip);border:1px solid var(--line);position:relative}
+  .sw sup,.sw sub{font-size:.6em;color:var(--muted)}
+  .sw.lit{background:var(--accent);color:#fff;border-color:var(--accent)}
+  .sw.komal{font-style:italic}
+
+  .slider{display:flex;align-items:center;gap:10px}
+  input[type=range]{accent-color:var(--accent-2)}
+  .now{text-align:center;min-width:92px;background:var(--chip);border-radius:12px;padding:8px}
+  .now .s{font-family:"Fraunces",serif;font-size:2.2rem;line-height:1;font-weight:600;color:var(--accent)}
+  .now .h{font-family:"IBM Plex Mono",monospace;font-size:.7rem;color:var(--muted);margin-top:3px}
+  .statusdot{display:inline-block;width:9px;height:9px;border-radius:50%;background:var(--muted);margin-right:6px}
+  .statusdot.on{background:var(--bad)}
+
+  .result{margin-top:12px}
+  .cmp{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0}
+  .cmp .t{font-family:"IBM Plex Mono",monospace;font-weight:600;padding:4px 8px;border-radius:7px;border:1px solid var(--line)}
+  .cmp .t.ok{background:color-mix(in srgb,var(--good) 18%,transparent);border-color:var(--good)}
+  .cmp .t.miss{background:color-mix(in srgb,var(--bad) 14%,transparent);border-color:var(--bad);opacity:.8}
+  .verdict{font-family:"Fraunces",serif;font-size:1.1rem;font-weight:600;margin:10px 0 4px}
+  .verdict.good{color:var(--good)} .verdict.bad{color:var(--bad)}
+  .scorebar{height:10px;border-radius:999px;background:var(--line);overflow:hidden;max-width:260px;margin:4px 0}
+  .scorebar i{display:block;height:100%;background:var(--accent-2)}
+  .warn{color:var(--bad)} a{color:var(--accent)}
+  footer{font-size:.78rem;color:var(--muted);margin-top:4px}
+</style>
+</head>
+<body>
+<main class="wrap">
+  <header>
+    <p class="eyebrow">Learn · Listen · Sing · Check</p>
+    <h1>Raag Parichay</h1>
+    <p class="sub">Choose a raag, hear its <b>aaroh, avroh &amp; pakad</b> on harmonium, then sing them back — the app checks your notes against the raag and tells you how close you were. A self-correcting practice loop. <a href="./index.html">← Raag Finder</a> · <a href="./taal.html">Taal Lab →</a></p>
+  </header>
+
+  <section class="card">
+    <h2><span class="step">1</span>Set up</h2>
+    <div class="row">
+      <label for="saSel">Sa =</label><select id="saSel"></select>
+      <button id="tuneSa" class="saff">🎤 Tune Sa (3s)</button>
+      <span class="pill" id="saHzP">261.6 Hz</span>
+      <label for="raagSel" style="margin-left:8px">Raag</label><select id="raagSel"></select>
+      <button id="drone" class="saff">🎵 Tanpura</button>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2><span class="step">2</span>Learn &amp; listen <span id="raagTitle" style="font-family:IBM Plex Sans;font-weight:500;color:var(--muted);font-size:.9rem"></span></h2>
+    <div id="patterns"></div>
+    <div class="row" style="margin-top:12px">
+      <div class="slider"><label for="tempo">Pace</label><input id="tempo" type="range" min="40" max="160" value="80"><span class="pill" id="tempoVal">80 / min</span></div>
+      <span class="pill" id="westLine" style="background:transparent;border:1px solid var(--line)"></span>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2><span class="step">3</span>Practice &amp; check</h2>
+    <div class="row">
+      <label for="practiceSel">Sing the</label>
+      <select id="practiceSel"><option value="aaroh">Aaroh</option><option value="avroh">Avroh</option><option value="pakad">Pakad</option></select>
+      <button id="listen2" class="saff">▶ Listen</button>
+      <button id="sing" class="primary">● Sing it</button>
+      <label class="pill" style="cursor:pointer;background:var(--chip)">📁 Upload<input id="file" type="file" accept="audio/*" hidden></label>
+      <div class="now"><div class="s" id="nowS">–</div><div class="h" id="nowH">— Hz</div></div>
+      <span class="hint"><span class="statusdot" id="dot"></span><span id="status">idle</span></span>
+    </div>
+    <p class="hint warn" id="micnote" style="display:none;margin:8px 0 0"></p>
+    <div class="result" id="result"></div>
+  </section>
+
+  <footer>
+    The harmonium is a synthesized reed and the drone a synthesized tanpura (plucked strings with jawari shimmer). Learnable entities are the raag's aaroh, avroh &amp; pakad (from the analyzer's data); named bandishes can be added with verified notation.
+    Your singing is matched by pitch (autocorrelation) against the raag — octave-independent, so sing in your comfortable range.
+  </footer>
+</main>
+
+<script>
+/* ===== engine (spliced from raag_core.js) ===== */
+// raag_core.js — pure DSP + music-theory core for the Raag/Sargam recognizer.
+// No DOM, no audio I/O here, so it is unit-testable in Node and reused verbatim
+// inside the browser app.
+
+// ---- Swara model (12 chromatic positions relative to Sa) --------------------
+// Lowercase = komal (flat); "M" = tivra (sharp) Ma; "m" = shuddh Ma.
+const SWARA = [
+  { s: "S",  name: "Sa",            komal: false },
+  { s: "r",  name: "komal Re",      komal: true  },
+  { s: "R",  name: "Re",            komal: false },
+  { s: "g",  name: "komal Ga",      komal: true  },
+  { s: "G",  name: "Ga",            komal: false },
+  { s: "m",  name: "Ma (shuddh)",   komal: false },
+  { s: "M",  name: "Ma (tivra)",    komal: false },
+  { s: "P",  name: "Pa",            komal: false },
+  { s: "d",  name: "komal Dha",     komal: true  },
+  { s: "D",  name: "Dha",           komal: false },
+  { s: "n",  name: "komal Ni",      komal: true  },
+  { s: "N",  name: "Ni",            komal: false },
+];
+
+// ---- Pitch -> swara ---------------------------------------------------------
+// Returns {degree 0-11, octave relative to Sa, cents offset from the tempered swara}.
+function freqToDegree(freq, saHz) {
+  if (!freq || freq <= 0 || !saHz) return null;
+  const semis = 12 * Math.log2(freq / saHz);
+  const nearest = Math.round(semis);
+  const cents = Math.round((semis - nearest) * 100);
+  let degree = ((nearest % 12) + 12) % 12;
+  const octave = Math.floor(nearest / 12);
+  return { degree, octave, cents };
+}
+
+// ---- Autocorrelation pitch detector (monophonic voice) ----------------------
+// Classic normalized-autocorrelation with parabolic interpolation. Returns Hz,
+// or -1 when the frame is too quiet or has no clear pitch.
+function autoCorrelate(buf, sampleRate) {
+  const SIZE = buf.length;
+  let rms = 0;
+  for (let i = 0; i < SIZE; i++) rms += buf[i] * buf[i];
+  rms = Math.sqrt(rms / SIZE);
+  if (rms < 0.01) return -1; // too quiet
+
+  // Trim leading/trailing low-amplitude samples.
+  let r1 = 0, r2 = SIZE - 1;
+  const thres = 0.2;
+  for (let i = 0; i < SIZE / 2; i++) if (Math.abs(buf[i]) < thres) { r1 = i; break; }
+  for (let i = 1; i < SIZE / 2; i++) if (Math.abs(buf[SIZE - i]) < thres) { r2 = SIZE - i; break; }
+  const b = buf.slice(r1, r2);
+  const n = b.length;
+
+  const c = new Array(n).fill(0);
+  for (let lag = 0; lag < n; lag++)
+    for (let i = 0; i < n - lag; i++) c[lag] += b[i] * b[i + lag];
+
+  let d = 0;
+  while (d < n - 1 && c[d] > c[d + 1]) d++;
+  let maxval = -1, maxpos = -1;
+  for (let i = d; i < n; i++) if (c[i] > maxval) { maxval = c[i]; maxpos = i; }
+  let T0 = maxpos;
+  if (T0 <= 0) return -1;
+
+  // Parabolic interpolation around the peak for sub-sample accuracy.
+  const x1 = c[T0 - 1] || c[T0], x2 = c[T0], x3 = c[T0 + 1] || c[T0];
+  const a = (x1 + x3 - 2 * x2) / 2;
+  const bb = (x3 - x1) / 2;
+  if (a) T0 = T0 - bb / (2 * a);
+
+  const freq = sampleRate / T0;
+  if (freq < 65 || freq > 1200) return -1; // plausible vocal range
+  return freq;
+}
+
+// ---- Raag database (chromatic degree sets) ----------------------------------
+// `set` is the union of notes a raag uses. Raags that share a set cannot be told
+// apart by notes alone — the app says so instead of guessing one.
+// aroha = ascending line, avaroha = descending line, pakad = signature phrase.
+// Degrees are pitch classes (0-11); octave is ignored for phrase matching.
+const RAAGS = [
+  { name: "Yaman",        thaat: "Kalyan",   set: [0,2,4,6,7,9,11], vadi: "G", samvadi: "N", note: "Tivra Ma, no shuddh Ma.",
+    aroha:[11,2,4,6,7,9,11,0], avaroha:[0,11,9,7,6,4,2,0], pakad:[11,2,4,6,4,2], tess:6 },
+  { name: "Bilawal",      thaat: "Bilawal",  set: [0,2,4,5,7,9,11], vadi: "D", samvadi: "G", note: "The natural major scale.",
+    aroha:[0,2,4,5,7,9,11,0], avaroha:[0,11,9,7,5,4,2,0], pakad:[4,5,4,2,0] },
+  { name: "Bhairav",      thaat: "Bhairav",  set: [0,1,4,5,7,8,11], vadi: "D", samvadi: "r", note: "Komal re & dha, often oscillated.",
+    aroha:[0,1,4,5,7,8,11,0], avaroha:[0,11,8,7,5,4,1,0], pakad:[4,5,1,4,5,8,7] },
+  { name: "Bhairavi",     thaat: "Bhairavi", set: [0,1,3,5,7,8,10], vadi: "m", samvadi: "S", note: "All komal (re ga dha ni).",
+    aroha:[0,1,3,5,7,8,10,0], avaroha:[0,10,8,7,5,3,1,0], pakad:[5,3,1,3,0] },
+  { name: "Kafi",         thaat: "Kafi",     set: [0,2,3,5,7,9,10], vadi: "P", samvadi: "S", note: "Komal ga & ni.",
+    aroha:[0,2,3,5,7,9,10,0], avaroha:[0,10,9,7,5,3,2,0], pakad:[0,2,3,5,3,2,0] },
+  { name: "Asavari",      thaat: "Asavari",  set: [0,2,3,5,7,8,10], vadi: "D", samvadi: "g", note: "Komal ga dha ni.",
+    aroha:[0,2,3,5,7,8,0], avaroha:[0,10,8,7,5,3,2,0], pakad:[2,5,3,5,2,0] },
+  { name: "Khamaj",       thaat: "Khamaj",   set: [0,2,4,5,7,9,10], vadi: "G", samvadi: "N", note: "Komal ni; shuddh Ga.",
+    aroha:[0,4,5,7,9,11,0], avaroha:[0,10,9,7,5,4,2,0], pakad:[5,4,2,4,5,9] },
+  { name: "Darbari Kanada", thaat: "Asavari", set: [0,2,3,5,7,8,10], vadi: "R", samvadi: "P", note: "Shares Asavari's scale; heavy slow g & d.",
+    aroha:[0,2,3,5,7,8,10,0], avaroha:[0,10,7,8,7,5,3,5,2,0], pakad:[2,0,10,8,7,3,5,2] },
+  { name: "Miyan ki Todi", thaat: "Todi",    set: [0,1,3,6,7,8,11], vadi: "d", samvadi: "g", note: "Komal re ga dha, tivra Ma.",
+    aroha:[0,1,3,6,7,8,11,0], avaroha:[0,11,8,7,6,3,1,0], pakad:[3,1,3,6,3,1,0] },
+  { name: "Purvi",        thaat: "Purvi",    set: [0,1,4,6,7,8,11], vadi: "g", samvadi: "n", note: "Komal re dha, tivra Ma; dwells on Ma–dha–Pa.",
+    aroha:[0,1,4,6,7,8,11,0], avaroha:[0,11,8,7,6,4,1,0], pakad:[6,8,7,6,4,1,0], tess:6 },
+  { name: "Marwa",        thaat: "Marwa",    set: [0,1,4,6,9,11],   vadi: "r", samvadi: "D", note: "Komal re, tivra Ma, Pa omitted.",
+    aroha:[0,1,4,6,9,11,0], avaroha:[0,11,9,6,4,1,0], pakad:[9,11,0,11,9,6,4,1], tess:5 },
+  { name: "Bhupali",      thaat: "Kalyan",   set: [0,2,4,7,9],      vadi: "G", samvadi: "D", note: "Pentatonic (S R G P D); rests on Ga, lower register.",
+    aroha:[0,2,4,7,9,0], avaroha:[0,9,7,4,2,0], pakad:[9,0,2,4,2,0,9], tess:3 },
+  { name: "Deshkar",      thaat: "Bilawal",  set: [0,2,4,7,9],      vadi: "D", samvadi: "G", note: "Same notes as Bhupali; rests on Dha, upper register.",
+    aroha:[0,4,7,9,0,9,7], avaroha:[0,9,7,9,4,7,4,2,0], pakad:[7,9,0,9,7,9], tess:10 },
+  { name: "Durga",        thaat: "Bilawal",  set: [0,2,5,7,9],      vadi: "m", samvadi: "S", note: "Pentatonic, no Ga/Ni.",
+    aroha:[0,2,5,7,9,0], avaroha:[0,9,7,5,2,0], pakad:[2,5,2,0,9] },
+  { name: "Malkauns",     thaat: "Bhairavi", set: [0,3,5,8,10],     vadi: "m", samvadi: "S", note: "Pentatonic, no Re/Pa; all komal.",
+    aroha:[0,3,5,8,10,0], avaroha:[0,10,8,5,3,0], pakad:[5,3,5,8,5,3,0] },
+  { name: "Hamsadhwani",  thaat: "Bilawal",  set: [0,2,4,7,11],     vadi: "R", samvadi: "P", note: "Pentatonic, no Ma/Dha.",
+    aroha:[0,2,4,7,11,0], avaroha:[0,11,7,4,2,0], pakad:[2,4,7,11,0] },
+  { name: "Shivranjani",  thaat: "Kafi",     set: [0,2,3,7,9],      vadi: "P", samvadi: "R", note: "Pentatonic with komal ga.",
+    aroha:[0,2,3,7,9,0], avaroha:[0,9,7,3,2,0], pakad:[7,3,2,3,0] },
+  { name: "Bhimpalasi",   thaat: "Kafi",     set: [0,2,3,5,7,9,10], vadi: "m", samvadi: "S", note: "Kafi scale; aaroha skips R & D (n S g m P).",
+    aroha:[10,0,3,5,7,10,0], avaroha:[0,10,9,7,5,3,2,0], pakad:[10,0,5,3,0] },
+  { name: "Bageshri",     thaat: "Kafi",     set: [0,2,3,5,7,9,10], vadi: "m", samvadi: "S", note: "Kafi scale; aaroha skips R & P (S g m D n).",
+    aroha:[0,3,5,9,10,0], avaroha:[0,10,9,5,3,2,0], pakad:[3,5,3,2,0,9,10] },
+  { name: "Des",          thaat: "Khamaj",   set: [0,2,4,5,7,9,10], vadi: "R", samvadi: "P", note: "Khamaj scale; N up, n down; aaroha S R m P N.",
+    aroha:[0,2,5,7,11,0], avaroha:[0,10,9,7,5,4,2,0], pakad:[2,5,2,0,10,0,2] },
+  { name: "Kedar",        thaat: "Kalyan",   set: [0,2,4,5,6,7,9,11], vadi: "m", samvadi: "S", note: "Uses both shuddh & tivra Ma.",
+    aroha:[0,5,4,5,7,9,0], avaroha:[0,11,9,7,6,5,4,2,0], pakad:[0,5,4,5,7,5] },
+  { name: "Charukeshi",   thaat: "—",        set: [0,2,4,5,7,8,10], vadi: "P", samvadi: "S", note: "Shuddh lower half, komal dha ni.",
+    aroha:[0,2,4,5,7,8,10,0], avaroha:[0,10,8,7,5,4,2,0], pakad:[7,8,10,8,7,4,5,4,2,0] },
+  // ---- expanded set ----
+  { name: "Jaunpuri",     thaat: "Asavari",  set: [0,2,3,5,7,8,10], vadi: "D", samvadi: "g", note: "Asavari scale; aaroha skips ga (S R m P).",
+    aroha:[0,2,5,7,8,10,0], avaroha:[0,10,8,7,5,3,2,0], pakad:[5,7,8,10,8,7,3,2,0] },
+  { name: "Ahir Bhairav", thaat: "—",        set: [0,1,4,5,7,9,10], vadi: "m", samvadi: "S", note: "Komal re of Bhairav + komal ni; morning raag.",
+    aroha:[0,1,4,5,7,9,10,0], avaroha:[0,10,9,7,5,4,1,0], pakad:[5,4,1,0,9,10,9,7] },
+  { name: "Nat Bhairav",  thaat: "—",        set: [0,2,4,5,7,8,11], vadi: "m", samvadi: "S", note: "Shuddh Re/Ga with komal dha of Bhairav.",
+    aroha:[0,2,4,5,7,8,11,0], avaroha:[0,11,8,7,5,4,2,0], pakad:[5,4,2,0,8,7,5,4] },
+  { name: "Bihag",        thaat: "Bilawal",  set: [0,2,4,5,6,7,9,11], vadi: "G", samvadi: "N", note: "Both Ma; tivra Ma only in descent (G m G).",
+    aroha:[11,0,4,5,7,11,0], avaroha:[0,11,9,7,6,4,5,4,2,0], pakad:[11,0,4,5,4,2,0] },
+  { name: "Hindol",       thaat: "Kalyan",   set: [0,4,6,9,11],     vadi: "G", samvadi: "D", note: "Pentatonic: no Re/Pa, tivra Ma.",
+    aroha:[0,4,6,9,11,0], avaroha:[0,11,9,6,4,0], pakad:[0,4,6,9,6,4,0] },
+  { name: "Shuddh Kalyan", thaat: "Kalyan",  set: [0,2,4,6,7,9,11], vadi: "G", samvadi: "D", note: "Bhupali ascent, full Kalyan descent.",
+    aroha:[0,2,4,7,9,0], avaroha:[0,11,9,7,6,4,2,0], pakad:[4,2,0,9,7,9,4,2,0], tess:3 },
+  { name: "Madhuvanti",   thaat: "—",        set: [0,2,3,6,7,9,11], vadi: "P", samvadi: "S", note: "Komal ga + tivra Ma; aaroha skips Re/Dha.",
+    aroha:[0,3,6,7,11,0], avaroha:[0,11,9,7,6,3,2,0], pakad:[6,3,2,0,7,6,3] },
+  { name: "Patdeep",      thaat: "Kafi",     set: [0,2,3,5,7,9,11], vadi: "P", samvadi: "S", note: "Kafi with shuddh Ni; aaroha skips Dha.",
+    aroha:[0,2,3,5,7,11,0], avaroha:[0,11,9,7,5,3,2,0], pakad:[7,5,3,5,3,2,0,11,0] },
+  { name: "Kirwani",      thaat: "—",        set: [0,2,3,5,7,8,11], vadi: "P", samvadi: "S", note: "Harmonic-minor colour: komal ga/dha, shuddh Ni.",
+    aroha:[0,2,3,5,7,8,11,0], avaroha:[0,11,8,7,5,3,2,0], pakad:[7,5,3,2,0,11,0,3,5] },
+  { name: "Chandrakauns", thaat: "—",        set: [0,3,5,8,11],     vadi: "m", samvadi: "S", note: "Malkauns with shuddh Ni (komal ga/dha).",
+    aroha:[0,3,5,8,11,0], avaroha:[0,11,8,5,3,0], pakad:[3,5,8,11,0,11,8,5,3,0] },
+  { name: "Jog",          thaat: "—",        set: [0,3,4,5,7,10],   vadi: "S", samvadi: "P", note: "Both Ga; folk-tinged, no Re/Dha.",
+    aroha:[0,4,5,7,10,0], avaroha:[0,10,7,5,4,3,0], pakad:[0,3,4,5,3,0,7,10,0] },
+  { name: "Multani",      thaat: "Todi",     set: [0,1,3,6,7,8,11], vadi: "P", samvadi: "S", note: "Todi scale; aaroha skips Re/Dha (N S g M P).",
+    aroha:[10,0,3,6,7,0], avaroha:[0,11,8,7,6,3,1,0], pakad:[11,0,3,6,7,6,3,1,0] },
+  { name: "Puriya Dhanashri", thaat: "Purvi", set: [0,1,4,6,7,8,11], vadi: "g", samvadi: "n", note: "Purvi scale; evening, descends N r G M P M G r S.",
+    aroha:[0,1,4,6,7,8,11,0], avaroha:[0,11,8,7,6,4,1,0], pakad:[11,1,4,6,7,6,4,1,0], tess:4 },
+  { name: "Brindavani Sarang", thaat: "Kafi", set: [0,2,5,7,10,11], vadi: "R", samvadi: "P", note: "No Ga/Dha; shuddh Ni up, komal ni down.",
+    aroha:[0,2,5,7,10,0], avaroha:[0,11,7,5,2,0], pakad:[11,0,2,5,2,7,10,7,5,2,0] },
+  { name: "Megh",         thaat: "Kafi",     set: [0,2,5,7,10],     vadi: "S", samvadi: "P", note: "Malhar family; no Ga/Dha, komal ni.",
+    aroha:[0,2,5,7,10,0], avaroha:[0,10,7,5,2,0], pakad:[2,5,2,0,7,10,7,5] },
+  { name: "Miyan ki Malhar", thaat: "Kafi",  set: [0,2,3,5,7,9,10,11], vadi: "m", samvadi: "S", note: "Both Ni; signature m–R–P and n–D–N–S.",
+    aroha:[0,2,3,5,2,5,7,10,11,0], avaroha:[0,11,7,10,7,5,3,5,2,0], pakad:[2,3,5,2,10,7,10,11,0] },
+  { name: "Kalavati",     thaat: "Khamaj",   set: [0,4,7,9,10],     vadi: "P", samvadi: "S", note: "Pentatonic: no Re/Ma, komal ni.",
+    aroha:[0,4,7,9,10,0], avaroha:[0,10,9,7,4,0], pakad:[4,7,9,10,9,7,4] },
+  { name: "Tilang",       thaat: "Khamaj",   set: [0,4,5,7,10,11],  vadi: "G", samvadi: "N", note: "No Re/Dha; shuddh Ni up, komal ni down.",
+    aroha:[0,4,5,7,11,0], avaroha:[0,10,7,5,4,0], pakad:[4,5,7,11,0,10,7,5,4] },
+  { name: "Rageshri",     thaat: "Khamaj",   set: [0,2,4,5,9,10],   vadi: "G", samvadi: "D", note: "Khamaj family; Pa largely omitted.",
+    aroha:[0,2,4,5,9,10,0], avaroha:[0,10,9,5,4,2,0], pakad:[4,5,9,10,9,5,4,2,0] },
+  { name: "Lalit",        thaat: "—",        set: [0,1,4,5,6,8,11], vadi: "m", samvadi: "S", note: "Both Ma, no Pa; dawn raag, pivots on the two Ma.",
+    aroha:[11,0,1,4,5,6,8,0], avaroha:[0,11,8,6,5,6,5,4,1,0], pakad:[5,6,8,6,5,4,1,0] },
+  { name: "Gujari Todi",  thaat: "Todi",     set: [0,1,3,6,8,11],   vadi: "d", samvadi: "g", note: "Todi without Pa.",
+    aroha:[0,1,3,6,8,11,0], avaroha:[0,11,8,6,3,1,0], pakad:[1,3,6,3,1,0,11,0] },
+  // ---- further set ----
+  { name: "Abhogi",       thaat: "Kafi",     set: [0,2,3,5,9],      vadi: "m", samvadi: "S", note: "Pentatonic: komal ga, no Pa/Ni.",
+    aroha:[0,2,3,5,9,0], avaroha:[0,9,5,3,2,0], pakad:[2,3,5,3,2,0,9] },
+  { name: "Gunakri",      thaat: "Bhairav",  set: [0,1,5,7,8],      vadi: "d", samvadi: "r", note: "Bhairav-family pentatonic: no Ga/Ni.",
+    aroha:[0,1,5,7,8,0], avaroha:[0,8,7,5,1,0], pakad:[1,5,1,0,8,7,5] },
+  { name: "Bairagi",      thaat: "Bhairav",  set: [0,1,5,7,10],     vadi: "m", samvadi: "S", note: "Pentatonic: komal re & ni, no Ga/Dha.",
+    aroha:[0,1,5,7,10,0], avaroha:[0,10,7,5,1,0], pakad:[1,5,7,10,7,5,1,0] },
+  { name: "Adana",        thaat: "Asavari",  set: [0,2,3,5,7,8,10,11], vadi: "S", samvadi: "P", note: "Fast Darbari-family; shuddh Ni in ascent.",
+    aroha:[0,2,5,7,11,0], avaroha:[0,10,7,8,7,5,3,2,0], pakad:[2,3,5,7,11,0,10,7] },
+  { name: "Sohni",        thaat: "Marwa",    set: [0,1,4,6,9,11],   vadi: "D", samvadi: "r", note: "Marwa's notes in the upper register (taar Sa).",
+    aroha:[0,4,6,9,11,0], avaroha:[0,11,9,6,4,1,0], pakad:[4,6,9,0,11,9,6], tess:10 },
+  { name: "Shree",        thaat: "Purvi",    set: [0,1,4,6,7,8,11], vadi: "r", samvadi: "P", note: "Purvi scale; leans on komal re & Pa, vakra.",
+    aroha:[0,1,4,6,7,0], avaroha:[0,11,8,7,6,4,6,1,0], pakad:[7,1,7,6,4,6,1], tess:6 },
+  { name: "Jhinjhoti",    thaat: "Khamaj",   set: [0,2,4,5,7,9,10], vadi: "R", samvadi: "P", note: "Khamaj scale; light, folk-leaning.",
+    aroha:[0,2,4,5,7,9,0], avaroha:[0,10,9,7,5,4,2,0], pakad:[2,4,2,0,10,0,2,7] },
+  { name: "Basant Mukhari", thaat: "—",      set: [0,1,4,5,7,8,10], vadi: "S", samvadi: "P", note: "Bhairav lower half, Bhairavi upper (komal dha & ni).",
+    aroha:[0,1,4,5,7,8,10,0], avaroha:[0,10,8,7,5,4,1,0], pakad:[4,5,1,0,8,10,8,7] },
+  { name: "Vachaspati",   thaat: "—",        set: [0,2,4,6,7,9,10], vadi: "R", samvadi: "P", note: "Tivra Ma + komal ni (Lydian-dominant colour).",
+    aroha:[0,2,4,6,7,9,10,0], avaroha:[0,10,9,7,6,4,2,0], pakad:[6,7,9,10,9,7,6,4] },
+  { name: "Gorakh Kalyan", thaat: "Khamaj",  set: [0,2,5,9,10],     vadi: "m", samvadi: "S", note: "No Ga/Pa; dwells on Ma–Dha–ni.",
+    aroha:[0,2,5,9,10,0], avaroha:[0,10,9,5,2,0], pakad:[5,9,10,9,5,2,0] },
+];
+
+// ---- Thaat guess from a 7-note set (informational) --------------------------
+const THAATS = {
+  "0,2,4,6,7,9,11": "Kalyan", "0,2,4,5,7,9,11": "Bilawal", "0,1,4,5,7,8,11": "Bhairav",
+  "0,1,3,5,7,8,10": "Bhairavi", "0,2,3,5,7,9,10": "Kafi", "0,2,3,5,7,8,10": "Asavari",
+  "0,2,4,5,7,9,10": "Khamaj", "0,1,3,6,7,8,11": "Todi", "0,1,4,6,7,8,11": "Purvi",
+  "0,1,4,6,7,9,11": "Marwa",
+};
+function thaatFromDegrees(degrees) {
+  const key = [...new Set(degrees)].sort((a, b) => a - b).join(",");
+  return THAATS[key] || null;
+}
+
+// ---- Match sung notes against the raag database -----------------------------
+// detMap: { degree: weight } where weight is accumulated duration/strength.
+function matchRaags(detMap) {
+  const sung = Object.keys(detMap).map(Number).filter(d => detMap[d] > 0);
+  const total = sung.reduce((s, d) => s + detMap[d], 0) || 1;
+  const sungSet = new Set(sung);
+
+  const scored = RAAGS.map(r => {
+    const rset = new Set(r.set);
+    let foreignW = 0;
+    sung.forEach(d => { if (!rset.has(d)) foreignW += detMap[d]; });
+    const coverage = (total - foreignW) / total;                 // 0..1 of your singing explained
+    const missing = r.set.filter(d => !sungSet.has(d));          // raag notes you didn't sing
+    const extra = sung.filter(d => !rset.has(d));                // your notes foreign to the raag
+    return { name: r.name, thaat: r.thaat, note: r.note, vadi: r.vadi, samvadi: r.samvadi,
+             set: r.set, coverage, missing, extra, setSize: r.set.length };
+  });
+
+  scored.sort((a, b) =>
+    (b.coverage - a.coverage) ||
+    (a.missing.length - b.missing.length) ||
+    (a.setSize - b.setSize) ||
+    a.name.localeCompare(b.name)
+  );
+  return scored;
+}
+
+// Group the top tier (same coverage AND identical note-set) to flag ambiguity.
+function sharedScaleGroup(scored) {
+  if (!scored.length) return [];
+  const top = scored[0];
+  const key = [...top.set].sort((a, b) => a - b).join(",");
+  return scored.filter(s =>
+    Math.abs(s.coverage - top.coverage) < 1e-9 &&
+    [...s.set].sort((a, b) => a - b).join(",") === key
+  );
+}
+
+// ---- Phrase-aware scoring (aroha + avaroha + pakad) -------------------------
+// Turns an ordered list of sung degrees into adjacent-pair "bigrams" so we can
+// ask not just WHICH notes were sung but HOW they moved — which is what tells
+// raags that share a scale apart.
+function collapse(seq) {               // drop immediate repeats
+  const out = [];
+  for (const d of seq) if (out[out.length - 1] !== d) out.push(d);
+  return out;
+}
+function bigrams(seq) {
+  const s = new Set();
+  const q = collapse(seq);
+  for (let i = 0; i < q.length - 1; i++) s.add(q[i] + ">" + q[i + 1]);
+  return s;
+}
+function overlap(a, b) {               // |a ∩ b| / |a|
+  if (!a.size) return null;
+  let n = 0;
+  for (const x of a) if (b.has(x)) n++;
+  return n / a.size;
+}
+
+// detMap: {degree: weight}; seq: ordered array of sung degrees (may be empty).
+// Returns candidates with a composite `score` plus the parts that made it, so
+// the UI can show WHY each raag ranks where it does.
+// tess (optional): the singer's tessitura — weighted-mean pitch in semitones above
+// Sa (octave*12 + degree). Breaks register-based twins (e.g. Bhupali vs Deshkar)
+// where the notes are identical but one raag lives low and the other high.
+function scoreRaags(detMap, seq, tess) {
+  const scaleRanked = matchRaags(detMap);
+  const cov = {};
+  scaleRanked.forEach(s => { cov[s.name] = s.coverage; });
+
+  const sungB = bigrams(seq || []);
+  const haveMoves = sungB.size >= 2;
+
+  const out = RAAGS.map(r => {
+    const coverage = cov[r.name];
+    const pakadMatch = overlap(bigrams(r.pakad || []), sungB);          // did you sing its signature phrase?
+    const dirB = new Set([...bigrams(r.aroha || []), ...bigrams(r.avaroha || [])]);
+    const dirMatch = sungB.size ? overlap(sungB, dirB) : null;          // are your up/down moves legal here?
+
+    let phraseFit = null;
+    if (haveMoves) {
+      const p = pakadMatch == null ? 0 : pakadMatch;
+      const d = dirMatch == null ? 0 : dirMatch;
+      phraseFit = 0.35 * p + 0.65 * d;                                  // how notes move (aroha/avaroha) weighted over the exact pakad
+    }
+    let score = phraseFit == null ? coverage : (0.55 * coverage + 0.45 * phraseFit);
+
+    // Octave-aware register tie-breaker: only for raags that declare a tessitura.
+    let registerFit = null;
+    if (r.tess != null && tess != null) {
+      registerFit = Math.max(0, Math.min(1, 1 - Math.abs(tess - r.tess) / 7));  // within ~7 semitones = full credit
+      score += 0.12 * (registerFit - 0.5);                                      // ±0.06 nudge, caps below
+    }
+    score = Math.max(0, Math.min(1, score));
+
+    const base = scaleRanked.find(s => s.name === r.name);
+    return { name: r.name, thaat: r.thaat, note: r.note, vadi: r.vadi, samvadi: r.samvadi,
+             set: r.set, coverage, pakadMatch, dirMatch, phraseFit, registerFit, score,
+             missing: base.missing, extra: base.extra, usedPhrase: haveMoves };
+  });
+
+  out.sort((a, b) =>
+    (b.score - a.score) ||
+    (b.coverage - a.coverage) ||
+    (a.set.length - b.set.length) ||
+    a.name.localeCompare(b.name)
+  );
+  return out;
+}
+
+// ---- Western-scale comparison ----------------------------------------------
+// Map a set of degrees to a Western interval formula, a name where one exists,
+// and the actual note letters for a chosen Sa — so a Western-trained listener
+// can compare. Sa is movable; pass its pitch class (0=C .. 11=B).
+const WEST_INTERVAL = ["1","♭2","2","♭3","3","4","♯4","5","♭6","6","♭7","7"];
+const SHARP_CHROMA  = ["C","C♯","D","D♯","E","F","F♯","G","G♯","A","A♯","B"];
+const FLAT_CHROMA   = ["C","D♭","D","E♭","E","F","G♭","G","A♭","A","B♭","B"];
+const WEST_NAME = {
+  "0,2,4,5,7,9,11":"Major (Ionian)", "0,2,3,5,7,9,10":"Dorian",
+  "0,1,3,5,7,8,10":"Phrygian", "0,2,4,6,7,9,11":"Lydian",
+  "0,2,4,5,7,9,10":"Mixolydian", "0,2,3,5,7,8,10":"Aeolian (natural minor)",
+  "0,1,4,5,7,8,11":"Double-harmonic major (Byzantine)", "0,2,3,5,7,8,11":"Harmonic minor",
+  "0,2,3,5,7,9,11":"Melodic minor (ascending)", "0,2,4,5,7,8,10":"Major with ♭6 ♭7",
+  "0,2,4,6,7,9,10":"Lydian dominant (acoustic)",
+  "0,2,4,7,9":"Major pentatonic", "0,3,5,8,10":"Pentatonic 1 ♭3 4 ♭6 ♭7",
+  "0,2,5,7,9":"Pentatonic 1 2 4 5 6", "0,2,4,7,11":"Pentatonic 1 2 3 5 7",
+  "0,2,3,7,9":"Minor-6 pentatonic (1 2 ♭3 5 6)", "0,3,5,8,11":"Pentatonic 1 ♭3 4 ♭6 7",
+  "0,4,6,9,11":"Pentatonic 1 3 ♯4 6 7", "0,4,7,9,10":"Pentatonic 1 3 5 6 ♭7",
+  "0,2,3,5,9":"Pentatonic 1 2 ♭3 4 6", "0,1,5,7,8":"Pentatonic 1 ♭2 4 5 ♭6",
+  "0,1,5,7,10":"Pentatonic 1 ♭2 4 5 ♭7", "0,2,5,9,10":"Pentatonic 1 2 4 6 ♭7",
+};
+
+function pcFromHz(hz) {
+  if (!hz || hz <= 0) return null;
+  const m = Math.round(69 + 12 * Math.log2(hz / 440));
+  return ((m % 12) + 12) % 12;
+}
+
+function westernFor(set, saPc) {
+  const degs = [...new Set(set)].sort((a, b) => a - b);
+  const key = degs.join(",");
+  const formula = degs.map(d => WEST_INTERVAL[d]).join(" ");
+  const name = WEST_NAME[key] || null;
+  // Spell komal degrees as flats and tivra Ma as sharp, for a readable scale.
+  const spell = (d) => (WEST_INTERVAL[d].indexOf("♭") === 0 ? FLAT_CHROMA : SHARP_CHROMA)[(saPc + d) % 12];
+  const notes = (saPc == null) ? null : degs.map(spell).join(" ");
+  return { name, formula, notes, saNote: saPc == null ? null : SHARP_CHROMA[saPc] };
+}
+/* ===== parichay UI ===== */
+const $=id=>document.getElementById(id);
+let saHz=261.63, raag=null, tempo=80, audioCtx=null, master=null, droneNodes=null, tanpuraTimer=null, tanIdx=0;
+
+// --- Sa dropdown ---
+const NN=["C","C#","D","D#","E","F","F#","G","G#","A","A#","B"];
+(function(){const sel=$("saSel");for(let m=48;m<=71;m++){const f=440*Math.pow(2,(m-69)/12);const o=document.createElement("option");o.value=f.toFixed(3);o.textContent=NN[m%12]+(Math.floor(m/12)-1)+" ("+f.toFixed(1)+")";if(m===60)o.selected=true;sel.appendChild(o);}})();
+$("saSel").addEventListener("change",e=>{saHz=parseFloat(e.target.value);$("saHzP").textContent=saHz.toFixed(1)+" Hz";if(droneNodes){stopDrone();startDrone();}});
+// raag dropdown
+RAAGS.map(r=>r.name).sort().forEach(n=>{const o=document.createElement("option");o.value=n;o.textContent=n;$("raagSel").appendChild(o);});
+$("raagSel").addEventListener("change",e=>selectRaag(e.target.value));
+$("tempo").addEventListener("input",e=>{tempo=+e.target.value;$("tempoVal").textContent=tempo+" / min";});
+
+// --- swara notation with octave ---
+function swaraText(d,oct){const s=SWARA[d].s;return s+(oct>0?"<sup>•</sup>":oct<0?"<sub>•</sub>":"");}
+function nearestAbs(d,prevAbs){const k=Math.round((prevAbs-d)/12);let best=prevAbs,bd=1e9;for(const kk of [k-1,k,k+1]){const a=d+12*kk;const dist=Math.abs(a-prevAbs);if(dist<bd){bd=dist;best=a;}}return best;}
+function unfold(degs,startOct){const out=[];let prev=null;degs.forEach(d=>{let abs;if(prev===null)abs=(startOct||0)*12+d;else abs=nearestAbs(d,prev);out.push({d,oct:Math.round((abs-d)/12),abs});prev=abs;});return out;}
+function patternDegs(which){return which==="aaroh"?raag.aroha:which==="avroh"?raag.avaroha:raag.pakad;}
+function startOctFor(which){return which==="avroh"?1:0;}
+
+function selectRaag(name){
+  raag=RAAGS.find(r=>r.name===name)||RAAGS[0];
+  $("raagTitle").textContent="· "+raag.thaat+" thaat";
+  const defs=[["Aaroh","aaroh"],["Avroh","avroh"],["Pakad","pakad"]];
+  $("patterns").innerHTML=defs.map(([lab,key])=>{
+    const notes=unfold(patternDegs(key),startOctFor(key));
+    const sws=notes.map((n,i)=>'<span class="sw '+(SWARA[n.d].komal?"komal":"")+'" data-row="'+key+'" data-i="'+i+'">'+swaraText(n.d,n.oct)+'</span>').join("");
+    return '<div class="pat"><span class="plabel">'+lab+'</span><div class="sws" id="row-'+key+'">'+sws+'</div>'+
+      '<button class="play" data-play="'+key+'">▶</button></div>';
+  }).join("");
+  $("patterns").querySelectorAll("[data-play]").forEach(b=>b.addEventListener("click",()=>playPattern(b.dataset.play)));
+  const saPc=pcFromHz(saHz), w=westernFor(raag.set,saPc);
+  $("westLine").textContent="≈ "+(w.name||w.formula)+(w.notes?"  ·  "+w.notes:"");
+  $("result").innerHTML="";
+}
+
+/* ===== harmonium synth ===== */
+function ensureAudio(){ if(!audioCtx){audioCtx=new (window.AudioContext||window.webkitAudioContext)();master=audioCtx.createDynamicsCompressor();master.connect(audioCtx.destination);} }
+// Reed-organ (harmonium): additive partials through two slightly-detuned reeds,
+// with a soft "chiff" attack and a steady bellows sustain.
+function harmoniumNote(f,when,dur,gain){
+  const lp=audioCtx.createBiquadFilter();lp.type="lowpass";lp.frequency.value=2900;lp.Q.value=0.4;
+  const g=audioCtx.createGain();
+  g.gain.setValueAtTime(0.0001,when);g.gain.linearRampToValueAtTime(gain,when+0.045);   // reed chiff
+  g.gain.setValueAtTime(gain,when+Math.max(0.06,dur-0.09));g.gain.exponentialRampToValueAtTime(0.0001,when+dur);
+  lp.connect(g).connect(master);
+  const partials=[[1,1.0],[2,0.55],[3,0.34],[4,0.18],[5,0.11],[6,0.06]];
+  [-5,5].forEach(ct=>{ partials.forEach(([h,amp])=>{
+    const o=audioCtx.createOscillator();o.type="sine";o.frequency.value=f*h*Math.pow(2,ct/1200);
+    const og=audioCtx.createGain();og.gain.value=amp*0.42;
+    o.connect(og).connect(lp);o.start(when);o.stop(when+dur+0.05);
+  }); });
+}
+function noteFreq(d,oct){return saHz*Math.pow(2,(oct*12+d)/12);}
+let hiTimers=[];
+function playPattern(which){
+  ensureAudio(); clearHi();
+  const notes=unfold(patternDegs(which),startOctFor(which));
+  const beat=60/tempo; let t=audioCtx.currentTime+0.08;
+  notes.forEach((n,i)=>{
+    harmoniumNote(noteFreq(n.d,n.oct),t,beat*0.92,0.2);
+    const delay=(t-audioCtx.currentTime)*1000;
+    hiTimers.push(setTimeout(()=>litCell(which,i),delay));
+    t+=beat;
+  });
+  hiTimers.push(setTimeout(clearHi,(notes.length*beat+0.3)*1000));
+}
+function litCell(row,i){document.querySelectorAll('#row-'+row+' .sw').forEach(c=>c.classList.remove("lit"));const c=document.querySelector('#row-'+row+' .sw[data-i="'+i+'"]');if(c)c.classList.add("lit");}
+function clearHi(){hiTimers.forEach(t=>clearTimeout(t));hiTimers=[];document.querySelectorAll('.sw.lit').forEach(c=>c.classList.remove("lit"));}
+
+// Tanpura: pluck a cycle of strings (Pa_low – Sa – Sa – Sa_low) with a bright,
+// slowly-closing jawari filter and long ring — the classic tanpura shimmer.
+function tanpuraPluck(f,when){
+  const dur=3.6;
+  const lp=audioCtx.createBiquadFilter();lp.type="lowpass";
+  lp.frequency.setValueAtTime(Math.min(15000,f*16),when);
+  lp.frequency.exponentialRampToValueAtTime(Math.max(300,f*3),when+dur);
+  const pk=audioCtx.createBiquadFilter();pk.type="peaking";pk.frequency.value=f*5;pk.gain.value=9;pk.Q.value=3; // jawari emphasis
+  const g=audioCtx.createGain();
+  g.gain.setValueAtTime(0.0001,when);g.gain.linearRampToValueAtTime(0.19,when+0.008);
+  g.gain.exponentialRampToValueAtTime(0.0001,when+dur);
+  [-3,3].forEach(ct=>{const o=audioCtx.createOscillator();o.type="sawtooth";o.frequency.value=f*Math.pow(2,ct/1200);o.connect(lp);o.start(when);o.stop(when+dur+0.1);});
+  lp.connect(pk).connect(g).connect(master);
+  // pluck transient
+  const n=Math.floor(audioCtx.sampleRate*0.02);const buf=audioCtx.createBuffer(1,n,audioCtx.sampleRate);const d=buf.getChannelData(0);for(let i=0;i<n;i++)d[i]=Math.random()*2-1;
+  const src=audioCtx.createBufferSource();src.buffer=buf;const hp=audioCtx.createBiquadFilter();hp.type="highpass";hp.frequency.value=f*4;
+  const ng=audioCtx.createGain();ng.gain.setValueAtTime(0.1,when);ng.gain.exponentialRampToValueAtTime(0.0001,when+0.03);
+  src.connect(hp).connect(ng).connect(master);src.start(when);src.stop(when+0.05);
+}
+function startDrone(){
+  ensureAudio();stopDrone();droneNodes=true;tanIdx=0;
+  const strings=[saHz*Math.pow(2,-5/12), saHz, saHz, saHz/2];  // Pa(low) Sa Sa Sa(low)
+  const gap=0.95;
+  const tick=()=>{ if(!droneNodes)return; tanpuraPluck(strings[tanIdx%strings.length],audioCtx.currentTime+0.02); tanIdx++; tanpuraTimer=setTimeout(tick,gap*1000); };
+  tick(); $("drone").classList.add("on");
+}
+function stopDrone(){droneNodes=null;if(tanpuraTimer)clearTimeout(tanpuraTimer);tanpuraTimer=null;$("drone").classList.remove("on");}
+$("drone").addEventListener("click",()=>droneNodes?stopDrone():startDrone());
+$("listen2").addEventListener("click",()=>playPattern($("practiceSel").value));
+
+/* ===== sing & check ===== */
+let listening=false,stream=null,rafId=null,analyser=null,tdata=null,cap=[],capCents=[],candD=null,candC=0;
+function setStatus(t,on){$("status").textContent=t;$("dot").classList.toggle("on",!!on);}
+async function sing(){
+  if(listening){stopSing();return;}
+  try{
+    ensureAudio();
+    stream=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:false,noiseSuppression:false,autoGainControl:false}});
+    const src=audioCtx.createMediaStreamSource(stream);analyser=audioCtx.createAnalyser();analyser.fftSize=2048;tdata=new Float32Array(analyser.fftSize);src.connect(analyser);
+    listening=true;cap=[];capCents=[];candD=null;candC=0;$("sing").textContent="■ Stop";$("micnote").style.display="none";setStatus("singing… (stop when done)",true);
+    const loop=()=>{if(!listening)return;analyser.getFloatTimeDomainData(tdata);onPitch(autoCorrelate(tdata,audioCtx.sampleRate));rafId=requestAnimationFrame(loop);};loop();
+  }catch(err){$("micnote").style.display="block";$("micnote").innerHTML="Live mic needs https ("+err.name+"). Inside a shared page it is blocked — use <b>Upload</b>, or the installable app.";setStatus("mic blocked");}
+}
+function stopSing(){listening=false;if(rafId)cancelAnimationFrame(rafId);if(stream)stream.getTracks().forEach(t=>t.stop());$("sing").textContent="● Sing it";setStatus("checking…");evaluate();}
+function onPitch(freq){
+  if(freq<=0){$("nowS").style.opacity=.3;return;} $("nowS").style.opacity=1;
+  const info=freqToDegree(freq,saHz);if(!info)return;
+  $("nowS").innerHTML=SWARA[info.degree].s;$("nowH").textContent=freq.toFixed(0)+" Hz";
+  const inTune=Math.abs(info.cents)<45;
+  if(inTune&&info.degree===candD)candC++;else if(inTune){candD=info.degree;candC=1;}else{candC=0;candD=null;}
+  if(candC===4){ if(cap.length===0||cap[cap.length-1]!==candD){cap.push(candD);} capCents.push(Math.abs(info.cents)); }
+}
+$("sing").addEventListener("click",sing);
+$("file").addEventListener("change",async e=>{
+  const f=e.target.files[0];if(!f)return;setStatus("decoding…",true);
+  try{ensureAudio();const buf=await audioCtx.decodeAudioData(await f.arrayBuffer());const data=buf.getChannelData(0),sr=buf.sampleRate,win=2048,hop=1024;
+    const track=[];for(let i=0;i+win<data.length;i+=hop){const fr=autoCorrelate(data.slice(i,i+win),sr);const inf=fr>0?freqToDegree(fr,saHz):null;track.push(inf&&Math.abs(inf.cents)<45?inf.degree:-1);}
+    const med=track.map((_,i)=>{const w=track.slice(Math.max(0,i-2),i+3).filter(x=>x>=0);if(w.length<2)return -1;w.sort((a,b)=>a-b);return w[w.length>>1];});
+    cap=[];capCents=[0];let k=0;while(k<med.length){let j=k;while(j<med.length&&med[j]===med[k])j++;if(med[k]>=0&&j-k>=4){if(cap[cap.length-1]!==med[k])cap.push(med[k]);}k=j;}
+    setStatus("checking "+f.name);evaluate();
+  }catch(err){setStatus("could not decode");$("micnote").style.display="block";$("micnote").textContent="Couldn\x27t decode that audio.";}
+});
+
+function evaluate(){
+  const which=$("practiceSel").value;
+  const target=patternDegs(which).map(d=>d%12);
+  const sung=cap.slice();
+  if(sung.length<2){$("result").innerHTML='<p class="hint">Didn\x27t catch enough — sing a bit louder/longer, or upload a clearer clip.</p>';return;}
+  // ordered match: how many target notes were hit in sequence
+  let j=0; for(const d of sung){ if(j<target.length && d===target[j]) j++; }
+  const coverage=target.length?j/target.length:0;
+  const tset=new Set(target), sset=new Set(sung);
+  const foreign=[...sset].filter(d=>!tset.has(d));
+  const tuning=capCents.length?capCents.reduce((a,b)=>a+b,0)/capCents.length:50;
+  // overall raag match
+  const detMap={}; sung.forEach(d=>detMap[d]=(detMap[d]||0)+1);
+  const scored=scoreRaags(detMap,sung); const topRaag=scored[0].name;
+  // target vs sung display
+  const tgtHtml=target.map((d,i)=>'<span class="t '+(i<j?"ok":"miss")+'">'+SWARA[d].s+'</span>').join("");
+  const sungHtml=sung.map(d=>'<span class="t '+(tset.has(d)?"ok":"miss")+'">'+SWARA[d].s+'</span>').join("");
+  const pct=Math.round(coverage*100);
+  const matchedRaag=(topRaag===raag.name);
+  let verdict,vc;
+  if(coverage>=0.8 && foreign.length===0){verdict="✓ Well sung — that\x27s the "+which+" of "+raag.name+"!";vc="good";}
+  else if(coverage>=0.6){verdict="Close — you got most of it. Keep the order and finish the phrase.";vc="";}
+  else{verdict="Keep practising — follow the harmonium slowly, note by note.";vc="bad";}
+  $("result").innerHTML=
+    '<div class="verdict '+vc+'">'+verdict+'</div>'+
+    '<div class="scorebar"><i style="width:'+pct+'%"></i></div>'+
+    '<p class="hint" style="margin:2px 0 10px">Phrase match '+pct+'% · tuning ±'+Math.round(tuning)+' cents'+(foreign.length?' · off-raag notes: <span class="mono">'+foreign.map(d=>SWARA[d].s).join(" ")+'</span>':'')+'</p>'+
+    '<p style="margin:0 0 2px"><b>Target</b> ('+which+')</p><div class="cmp">'+tgtHtml+'</div>'+
+    '<p style="margin:8px 0 2px"><b>You sang</b></p><div class="cmp">'+sungHtml+'</div>'+
+    '<p class="hint" style="margin:8px 0 0">Your notes overall sounded most like <b>'+topRaag+'</b> ('+Math.round(scored[0].score*100)+'%) — '+
+      (matchedRaag?'<span style="color:var(--good)">matches the raag you\x27re learning ✓</span>':'you were aiming for <b>'+raag.name+'</b>, so lean into its pakad.')+'</p>';
+}
+
+$("saHzP").textContent=saHz.toFixed(1)+" Hz";
+selectRaag(RAAGS[0].name); $("raagSel").value=RAAGS[0].name;
+// Tune Sa by voice
+$("tuneSa").addEventListener("click",async()=>{
+  try{ensureAudio();const s=await navigator.mediaDevices.getUserMedia({audio:true});const src=audioCtx.createMediaStreamSource(s);const an=audioCtx.createAnalyser();an.fftSize=2048;const td=new Float32Array(an.fftSize);src.connect(an);setStatus("hold your Sa…",true);const got=[];const t0=performance.now();
+    await new Promise(res=>{const st=()=>{an.getFloatTimeDomainData(td);const f=autoCorrelate(td,audioCtx.sampleRate);if(f>0)got.push(f);if(performance.now()-t0<3000)requestAnimationFrame(st);else res();};st();});
+    s.getTracks().forEach(t=>t.stop());if(got.length>5){got.sort((a,b)=>a-b);saHz=got[got.length>>1];$("saHzP").textContent=saHz.toFixed(1)+" Hz (tuned)";setStatus("Sa set");selectRaag(raag.name);}else setStatus("no steady Sa heard");
+  }catch(err){$("micnote").style.display="block";$("micnote").innerHTML="Mic unavailable — pick Sa from the dropdown.";setStatus("mic blocked");}
+});
+window.__parichayTest=()=>{const u=unfold(RAAGS.find(r=>r.name==="Bhupali").aroha,0);return u.map(n=>n.d+"/"+n.oct).join(" ");};
+</script>
+</body>
+</html>
