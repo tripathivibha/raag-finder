@@ -93,8 +93,11 @@
 
   /* results */
   .ambig{background:color-mix(in srgb,var(--accent-2) 14%,transparent);border:1px solid var(--accent-2);border-radius:10px;padding:10px 13px;font-size:.88rem;margin-bottom:12px}
-  .cand{display:flex;align-items:center;gap:12px;padding:11px 0;border-top:1px solid var(--line)}
+  .cand{display:flex;align-items:center;gap:12px;padding:11px 8px;border-top:1px solid var(--line);cursor:pointer;border-radius:8px;margin:0 -8px}
   .cand:first-of-type{border-top:0}
+  .cand:hover{background:color-mix(in srgb,var(--accent) 6%,transparent)}
+  .cand.sel{background:var(--chip)}
+  .cand:focus-visible{outline:3px solid var(--accent-2);outline-offset:-2px}
   .rank{font-family:"IBM Plex Mono",monospace;font-weight:600;color:var(--muted);width:20px;text-align:center}
   .cand .main{flex:1 1 auto;min-width:0}
   .cand .nm{font-family:"Fraunces",serif;font-weight:600;font-size:1.08rem}
@@ -186,7 +189,7 @@
   <section class="card" id="songcard" style="display:none">
     <h2>Hear this raag</h2>
     <div id="songs"></div>
-    <p class="hint" style="margin:12px 0 0">Famous pieces associated with the top match — tap to search YouTube / Spotify / Apple Music. Film-song raag attributions are widely cited but occasionally debated.</p>
+    <p class="hint" style="margin:12px 0 0">Famous pieces for the selected raag — <b>tap any raag in the list above</b> to switch. Links search YouTube / Spotify / Apple Music. Film-song raag attributions are widely cited but occasionally debated.</p>
   </section>
 
   <section class="card">
@@ -562,6 +565,7 @@ function westernFor(set, saPc) {
 const $=id=>document.getElementById(id);
 let saHz=261.63, detMap={}, seq=[], listening=false, audioCtx=null, stream=null, rafId=null, analyser=null, tdata=null;
 let tessAcc={sum:0,w:0}; // running tessitura (register) = weighted sum of octave*12+degree
+let lastScored=[], lastSaPc=0, lastSung=[]; // for click-to-focus a candidate raag
 
 // Sa dropdown C3..B4
 const NOTE_NAMES=["C","C#","D","D#","E","F","F#","G","G#","A","A#","B"];
@@ -677,26 +681,37 @@ function render(){
       if(s.registerFit!=null) parts.push('register '+Math.round(s.registerFit*100)+'%');
     }
     const wn=westernFor(s.set,saPc).name;
-    return '<div class="cand"><span class="rank">'+(i+1)+'</span>'+
+    return '<div class="cand" data-raag="'+s.name+'" role="button" tabindex="0"><span class="rank">'+(i+1)+'</span>'+
       '<div class="main"><div class="nm">'+s.name+'</div>'+
       '<div class="meta">'+s.thaat+' thaat'+(wn?' · ≈ '+wn:'')+' · '+parts.join(' · ')+(miss?' · not sung: <span class="mono">'+miss+'</span>':'')+'</div></div>'+
       '<div class="bar"><i style="width:'+Math.round(s.score*100)+'%"></i></div>'+
       '<span class="fit">'+Math.round(s.score*100)+'%</span></div>';
   }).join("");
+  document.querySelectorAll("#results .cand").forEach(el=>{
+    el.addEventListener("click",()=>focusRaag(el.dataset.raag));
+    el.addEventListener("keydown",ev=>{if(ev.key==="Enter"||ev.key===" "){ev.preventDefault();focusRaag(el.dataset.raag);}});
+  });
   const th=thaatFromDegrees(sung);
   $("thaat").innerHTML = th ? 'Your notes form the <b>'+th+'</b> thaat (parent scale).' :
     (sung.length>=7?'':'Sing all seven notes to name the parent thaat.');
-  // Western comparison
+  lastScored=scored; lastSaPc=saPc; lastSung=sung;
+  focusRaag(top.name);
+}
+
+// Focus one candidate raag — updates the Western panel + "Hear this raag" to it.
+function focusRaag(name){
+  const entry=lastScored.find(s=>s.name===name); if(!entry)return;
+  document.querySelectorAll("#results .cand").forEach(el=>el.classList.toggle("sel",el.dataset.raag===name));
   const wc=$("westcard");
   if(wc){
-    const wt=westernFor(top.set,saPc), wy=westernFor(sung,saPc);
+    const wt=westernFor(entry.set,lastSaPc), wy=westernFor(lastSung,lastSaPc);
     wc.style.display="block";
     $("west").innerHTML=
-      '<p style="margin:0 0 8px"><b>'+top.name+'</b> ≈ '+(wt.name||'—')+'  <span class="mono" style="color:var(--muted)">'+wt.formula+'</span></p>'+
+      '<p style="margin:0 0 8px"><b>'+entry.name+'</b> ≈ '+(wt.name||'—')+'  <span class="mono" style="color:var(--muted)">'+wt.formula+'</span></p>'+
       (wt.notes?'<p style="margin:0 0 10px">On Sa = <b>'+wt.saNote+'</b>:  <span class="mono" style="font-size:1.05rem">'+wt.notes+'</span></p>':'')+
       '<p style="margin:0;color:var(--muted);font-size:.86rem">What you sang: '+(wy.name?('≈ '+wy.name+' · '):'')+'<span class="mono">'+wy.formula+'</span>'+(wy.notes?' = <span class="mono">'+wy.notes+'</span>':'')+'</p>';
   }
-  renderSongs(top.name);
+  renderSongs(name);
 }
 
 // mic loop

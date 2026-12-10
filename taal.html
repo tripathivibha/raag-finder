@@ -112,7 +112,7 @@
         <input id="tempo" type="range" min="30" max="200" value="60">
         <span class="pill" id="tempoVal">60 / min</span></div>
     </div>
-    <p class="meta" style="margin-top:8px">Click-track: resonant strokes (Dha/Dhin) low, sharp strokes (Na/Tin) high, grace strokes (TirKit) are ticks. Approximate — not real tabla samples. Sam is accented.</p>
+    <p class="meta" style="margin-top:8px">Synthesized <b>tabla</b> or <b>pakhawaj</b> (by the taal's instrument): bass "goong" for Dha/Dhin, ringing Tin, closed Kit/Ka, and a <b>lighter bass-dropped khali</b> section. Sam &amp; tali accented. Synthesized tones, not sampled recordings.</p>
   </section>
 
   <section class="card">
@@ -175,7 +175,7 @@ function layakari(t,mult){const flat=[];for(let r=0;r<mult;r++)flat.push(...t.bo
 
 /* ===== UI ===== */
 const $=id=>document.getElementById(id);
-let taal=TAALS[0], mult=1, tempo=60, playing=false, audioCtx=null, schedTimer=null, nextTime=0, stepIdx=0, hiTimers=[];
+let taal=TAALS[0], mult=1, tempo=60, playing=false, audioCtx=null, master=null, schedTimer=null, nextTime=0, stepIdx=0, hiTimers=[];
 
 const LAYS=[["Thaah",1],["Dugun",2],["Tigun",3],["Chaugun",4]];
 (function init(){
@@ -258,23 +258,54 @@ function renderIndex(){
 }
 
 /* ===== audio: scheduled bol click-track ===== */
-function bolSound(ctx, bol, when, accent){
-  const b=(bol||"").toLowerCase();
-  if(b==="–"||b===""){return;}
-  let freq=400,dur=0.09,type="sine",gain=0.28;
-  if(/^(dha|dhi|dhin|ghe|ge|din|dhage|ga)/.test(b)){freq=165;dur=0.17;gain=0.34;}       // resonant
-  else if(/^(na|ta|tin|tu|tun)/.test(b)){freq=400;dur=0.09;gain=0.26;}                    // sharp
-  else if(/^(ka|kat|kta|kit|tir|trkt|tita|kata|gadi|gina)/.test(b)){freq=640;dur=0.045;type="square";gain=0.16;} // ticks
-  const o=ctx.createOscillator(),g=ctx.createGain();
-  o.type=type;o.frequency.value=freq;
-  g.gain.setValueAtTime(0.0001,when);
-  g.gain.exponentialRampToValueAtTime(accent?gain*1.7:gain,when+0.004);
+// --- synthesized drum voices (tabla / pakhawaj, chosen by the taal) ---
+function vibhagMarkForMatra(t,matra){let start=1;for(let i=0;i<t.vibhag.length;i++){const end=start+t.vibhag[i]-1;if(matra>=start&&matra<=end)return t.marks[i];start=end+1;}return "";}
+function instrumentOf(t){return /pakhawaj/i.test(t.instrument)?"pakhawaj":"tabla";}
+function _tone(ctx,when,f0,f1,dur,gain,type){
+  const o=ctx.createOscillator();o.type=type||"sine";
+  o.frequency.setValueAtTime(f0,when);
+  if(f1&&f1!==f0)o.frequency.exponentialRampToValueAtTime(Math.max(20,f1),when+dur*0.9);
+  const g=ctx.createGain();g.gain.setValueAtTime(0.0001,when);
+  g.gain.exponentialRampToValueAtTime(gain,when+0.004);
   g.gain.exponentialRampToValueAtTime(0.0001,when+dur);
-  o.connect(g).connect(ctx.destination);o.start(when);o.stop(when+dur+0.03);
+  o.connect(g).connect(master||ctx.destination);o.start(when);o.stop(when+dur+0.04);
+}
+function _noise(ctx,when,dur,freq,q,gain){
+  const n=Math.max(1,Math.floor(ctx.sampleRate*dur));const buf=ctx.createBuffer(1,n,ctx.sampleRate);const d=buf.getChannelData(0);
+  for(let i=0;i<n;i++)d[i]=Math.random()*2-1;
+  const src=ctx.createBufferSource();src.buffer=buf;
+  const bp=ctx.createBiquadFilter();bp.type="bandpass";bp.frequency.value=freq;bp.Q.value=q;
+  const g=ctx.createGain();g.gain.setValueAtTime(gain,when);g.gain.exponentialRampToValueAtTime(0.0001,when+dur);
+  src.connect(bp).connect(g).connect(master||ctx.destination);src.start(when);src.stop(when+dur+0.02);
+}
+// o: {instrument, level, khali}
+function stroke(ctx,bol,when,o){
+  const b=(bol||"").toLowerCase();if(b==="–"||b==="")return;
+  const tabla=o.instrument!=="pakhawaj", L=o.level||1;
+  const bassBol=/^(dha|dhi|dhin|ghe|ge|din|dhage|ga)/.test(b);
+  const hasBass=bassBol && !o.khali;                                   // khali = bass-less (dayan only)
+  const closed=/^(ka|kat|kta|kit|tir|trkt|tita|kata|gadi|gina|ke|te)/.test(b);
+  const ring=/^(na|ta|tin|tu|tun|din|dhin|dhi|dha)/.test(b);
+  if(closed){
+    _noise(ctx,when,tabla?0.05:0.07, tabla?1500:850, tabla?2.5:1.8, 0.16*L);  // closed slap "kit/ka"
+  } else if(ring){
+    const open=/tin|dhin|din/.test(b);
+    const f=tabla?320:205, dur=tabla?(open?0.34:0.15):(open?0.30:0.20);
+    _tone(ctx,when,f,f,dur,0.30*L,"sine");
+    _tone(ctx,when,f*2.76,f*2.76,dur*0.55,0.10*L,"sine");            // inharmonic ring
+    if(tabla)_tone(ctx,when,f*5.2,f*5.2,dur*0.28,0.045*L,"sine");
+    _noise(ctx,when,0.012,f*4,2,0.10*L);                             // attack "chik"
+  }
+  if(hasBass){
+    const f0=tabla?140:95, f1=tabla?70:52, dur=tabla?0.30:0.44;
+    _tone(ctx,when,f0,f1,dur,0.42*L,"sine");                         // bayan "goong" pitch bend
+    if(!tabla)_tone(ctx,when,f0*1.9,f1*1.9,dur*0.6,0.12*L,"sine");   // pakhawaj woody mid
+  }
 }
 function play(){
   if(playing)return; playing=true; $("play").textContent="■ Stop"; $("play").classList.add("on");
   audioCtx=new (window.AudioContext||window.webkitAudioContext)();
+  master=audioCtx.createDynamicsCompressor(); master.connect(audioCtx.destination);
   nextTime=audioCtx.currentTime+0.12; stepIdx=0; scheduler();
 }
 function stop(){
@@ -294,8 +325,11 @@ function scheduler(){
     const matraIndex=Math.floor(s/mult)+1;
     const subInMatra=s%mult;
     const mk=markAt(taal,matraIndex);
-    const accent=(subInMatra===0)&&(mk!=="");  // accent vibhag starts (sam loudest handled by sam being a mark)
-    bolSound(audioCtx, flat[s], nextTime, accent);
+    const khaliSection=(vibhagMarkForMatra(taal,matraIndex)==="0");
+    let level=1.0;                              // sam loudest, tali strong, khali lighter
+    if(subInMatra===0){ if(mk==="X")level=1.35; else if(mk==="0")level=0.68; else if(mk!=="")level=1.15; }
+    if(khaliSection)level=Math.min(level,0.72); // whole khali section is lighter (bass dropped in stroke)
+    stroke(audioCtx, flat[s], nextTime, {instrument:instrumentOf(taal), level, khali:khaliSection});
     const delayMs=(nextTime-audioCtx.currentTime)*1000;
     if(subInMatra===0){ const mi=matraIndex; hiTimers.push(setTimeout(()=>highlight(mi),Math.max(0,delayMs))); }
     nextTime+=sub; stepIdx++;
