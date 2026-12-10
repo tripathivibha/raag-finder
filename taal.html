@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Taal Lab</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#f2eee6; --card:#fffdf8; --ink:#211b2e; --muted:#6b6478;
+    --accent:#4635b1; --accent-2:#c8781b; --line:#e3ddd0; --chip:#ece7f6;
+    --sam:#c8781b; --tali:#4635b1; --khali:#9a93ab;
+    --shadow:0 1px 2px rgba(33,27,46,.05),0 10px 26px rgba(33,27,46,.06); color-scheme:light;
+  }
+  @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+    --bg:#14121c; --card:#1e1b29; --ink:#ecebf3; --muted:#9a93ab;
+    --accent:#9c8dff; --accent-2:#e4a44f; --line:#2d2838; --chip:#27223a;
+    --sam:#e4a44f; --tali:#9c8dff; --khali:#6b6478;
+    --shadow:0 1px 2px rgba(0,0,0,.3),0 12px 30px rgba(0,0,0,.3); color-scheme:dark;
+  }}
+  :root[data-theme="dark"]{
+    --bg:#14121c; --card:#1e1b29; --ink:#ecebf3; --muted:#9a93ab;
+    --accent:#9c8dff; --accent-2:#e4a44f; --line:#2d2838; --chip:#27223a;
+    --sam:#e4a44f; --tali:#9c8dff; --khali:#6b6478;
+    --shadow:0 1px 2px rgba(0,0,0,.3),0 12px 30px rgba(0,0,0,.3); color-scheme:dark;
+  }
+  *{box-sizing:border-box} html,body{margin:0}
+  body{background:var(--bg);color:var(--ink);line-height:1.5;
+    font-family:"IBM Plex Sans",system-ui,-apple-system,Segoe UI,Roboto,sans-serif;
+    -webkit-font-smoothing:antialiased;padding:clamp(14px,3vw,34px)}
+  .wrap{max-width:960px;margin:0 auto}
+  .mono{font-family:"IBM Plex Mono",ui-monospace,monospace}
+  header{border-bottom:3px solid var(--accent);padding-bottom:14px;margin-bottom:18px}
+  .eyebrow{font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);font-weight:600;margin:0 0 4px}
+  h1{font-family:"Fraunces",Georgia,serif;font-weight:600;font-size:clamp(1.9rem,5vw,2.7rem);margin:0}
+  .sub{color:var(--muted);font-size:.9rem;margin-top:6px;max-width:64ch}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 18px;margin:0 0 16px;box-shadow:var(--shadow)}
+  h2{font-family:"Fraunces",serif;font-weight:600;font-size:1.1rem;margin:0 0 12px}
+  .row{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+  label{font-size:.88rem;font-weight:500}
+  select,button{font:inherit}
+  select{padding:8px 10px;border:1px solid var(--line);border-radius:9px;background:var(--card);color:var(--ink);font-weight:600}
+  button{cursor:pointer;font-weight:600;font-size:.88rem;border-radius:999px;padding:8px 14px;border:1px solid var(--accent);background:var(--card);color:var(--accent)}
+  button.on{background:var(--accent);color:#fff}
+  button.play{border-color:var(--accent-2);color:var(--accent-2)} button.play.on{background:var(--accent-2);color:#fff}
+  button:focus-visible,select:focus-visible{outline:3px solid var(--accent-2);outline-offset:2px}
+  .pill{font-family:"IBM Plex Mono",monospace;background:var(--chip);border-radius:999px;padding:4px 11px;font-size:.82rem;font-weight:600}
+  .meta{color:var(--muted);font-size:.9rem;margin:6px 0 0}
+  .meta b{color:var(--ink)}
+
+  /* beat grid */
+  .taal-grid{display:flex;flex-wrap:wrap;align-items:flex-end;gap:6px}
+  .vibhag{display:flex;flex-direction:column;gap:4px}
+  .vmark{height:16px;font-family:"IBM Plex Mono",monospace;font-weight:700;font-size:.78rem;color:var(--tali);padding-left:2px}
+  .vmark.sam{color:var(--sam)} .vmark.khali{color:var(--khali)}
+  .vrow{display:flex;gap:4px}
+  .vsep{align-self:stretch;width:2px;background:var(--line);margin:18px 2px 0;border-radius:2px}
+  .matra{min-width:40px;border:1px solid var(--line);border-radius:8px;padding:5px 6px;text-align:center;background:var(--card)}
+  .matra.sam{border-color:var(--sam)} .matra.tali{border-color:var(--tali)} .matra.khali{border-color:var(--khali);border-style:dashed}
+  .matra.hit{background:var(--accent);border-color:var(--accent)}
+  .matra.hit .bols,.matra.hit .mnum{color:#fff}
+  .mnum{display:block;font-family:"IBM Plex Mono",monospace;font-size:.6rem;color:var(--muted)}
+  .bols{font-family:"IBM Plex Mono",monospace;font-weight:600;font-size:.9rem;white-space:nowrap}
+  .bols i{color:var(--muted);font-style:normal;margin:0 1px;font-weight:400}
+
+  .laybtns{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
+  .slider{display:flex;align-items:center;gap:10px}
+  input[type=range]{accent-color:var(--accent-2)}
+  table{width:100%;border-collapse:collapse;font-size:.84rem}
+  th,td{text-align:left;padding:7px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+  th{font-family:"Fraunces",serif;font-weight:600;color:var(--muted)}
+  td.nm{font-weight:600;white-space:nowrap}
+  .tableWrap{overflow-x:auto}
+  #allindex{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:6px}
+  .idxitem{display:flex;align-items:center;gap:8px;width:100%;text-align:left;border:1px solid var(--line);border-radius:9px;padding:8px 10px;background:var(--card);color:var(--ink);font-weight:500;font-size:.88rem}
+  .idxitem .star{color:var(--khali)}
+  .idx-play{cursor:pointer} .idx-play .star{color:var(--accent-2)} .idx-play:hover{border-color:var(--accent);background:var(--chip)}
+  .idx-ref{opacity:.65}
+  .idxitem .iname{flex:1 1 auto} .idxitem .imat{font-family:"IBM Plex Mono",monospace;color:var(--muted);font-size:.8rem}
+  footer{font-size:.78rem;color:var(--muted);margin-top:4px}
+  a{color:var(--accent)}
+</style>
+</head>
+<body>
+<main class="wrap">
+  <header>
+    <p class="eyebrow">Hindustani Rhythm</p>
+    <h1>Taal Lab</h1>
+    <p class="sub">Pick a taal to see its matras, vibhag (clap structure) and theka bols — then generate <b>dugun / tigun / chaugun</b> layakari and play a click-track to practice along. <a href="./index.html">← Raag Finder</a></p>
+  </header>
+
+  <section class="card">
+    <div class="row">
+      <label for="taalSel">Taal</label>
+      <select id="taalSel"></select>
+      <span class="pill" id="matraPill">16 matras</span>
+      <span class="pill" id="instrPill">Tabla</span>
+    </div>
+    <p class="meta" id="genre"></p>
+    <p class="meta" id="vibhagInfo"></p>
+  </section>
+
+  <section class="card">
+    <h2>Theka &amp; layakari</h2>
+    <div class="laybtns" id="laybtns"></div>
+    <div id="grid"></div>
+    <div class="row" style="margin-top:16px">
+      <button id="play" class="play">▶ Play</button>
+      <div class="slider"><label for="tempo">Lay</label>
+        <input id="tempo" type="range" min="30" max="200" value="60">
+        <span class="pill" id="tempoVal">60 / min</span></div>
+    </div>
+    <p class="meta" style="margin-top:8px">Click-track: resonant strokes (Dha/Dhin) low, sharp strokes (Na/Tin) high, grace strokes (TirKit) are ticks. Approximate — not real tabla samples. Sam is accented.</p>
+  </section>
+
+  <section class="card">
+    <h2>All taals</h2>
+    <div class="tableWrap"><table id="taalTable"><thead><tr>
+      <th>Taal</th><th>Matras</th><th>Vibhag</th><th>Instrument</th><th>Used in</th></tr></thead><tbody></tbody></table></div>
+    <p class="footer" style="margin-top:10px">Thekas follow standard teaching notation (bols vary slightly by gharana).</p>
+  </section>
+
+  <section class="card">
+    <h2>Complete taal index</h2>
+    <p class="meta" style="margin:0 0 12px">Every taal from the list, by matra count. <b>★ = fully playable</b> here (theka + layakari + click-track) — tap to open it. The rest are listed for reference; give me a taal's theka &amp; clap marks and I'll make it playable too.</p>
+    <div id="allindex"></div>
+  </section>
+</main>
+
+<script>
+/* ===== taal engine (tested in Node as taal_core.js) ===== */
+const TAALS=[
+  { name:"Teentaal", aka:"Trital", matras:16, vibhag:[4,4,4,4], marks:["X","2","0","3"],
+    bols:["Dha","Dhin","Dhin","Dha","Dha","Dhin","Dhin","Dha","Dha","Tin","Tin","Ta","Ta","Dhin","Dhin","Dha"],
+    instrument:"Tabla", genres:"Khayal, Tarana, Gat, Thumri — the most common taal" },
+  { name:"Tilwada", matras:16, vibhag:[4,4,4,4], marks:["X","2","0","3"],
+    bols:["Dha","Trkt","Dhin","Dhin","Dha","Dha","Tin","Tin","Ta","Trkt","Dhin","Dhin","Dha","Dha","Dhin","Dhin"],
+    instrument:"Tabla", genres:"Vilambit (slow) Khayal" },
+  { name:"Jhumra", matras:14, vibhag:[3,4,3,4], marks:["X","2","0","3"],
+    bols:["Dhin","–","DhaTrkt","Dhin","Dhin","Dhage","Trkt","Tin","–","TaTrkt","Dhin","Dhin","Dhage","Trkt"],
+    instrument:"Tabla", genres:"Vilambit Khayal (expansive, romantic)" },
+  { name:"Ektaal", matras:12, vibhag:[2,2,2,2,2,2], marks:["X","0","2","0","3","4"],
+    bols:["Dhin","Dhin","Dhage","Trkt","Tu","Na","Kat","Ta","Dhage","Trkt","Dhin","Na"],
+    instrument:"Tabla", genres:"Vilambit & Drut Khayal, Tarana" },
+  { name:"Chautaal", aka:"Chartal", matras:12, vibhag:[2,2,2,2,2,2], marks:["X","0","2","0","3","4"],
+    bols:["Dha","Dha","Din","Ta","Kit","Dha","Din","Ta","Tita","Kata","Gadi","Gina"],
+    instrument:"Pakhawaj", genres:"Dhrupad" },
+  { name:"Jhaptaal", matras:10, vibhag:[2,3,2,3], marks:["X","2","0","3"],
+    bols:["Dhin","Na","Dhin","Dhin","Na","Tin","Na","Dhin","Dhin","Na"],
+    instrument:"Tabla", genres:"Khayal, instrumental Gat" },
+  { name:"Sooltaal", aka:"Sultal", matras:10, vibhag:[2,2,2,2,2], marks:["X","0","2","3","4"],
+    bols:["Dha","Dha","Din","Ta","Kit","Dha","Tir","Kit","Dhin","Na"],
+    instrument:"Pakhawaj", genres:"Dhrupad" },
+  { name:"Dhamar", matras:14, vibhag:[5,2,3,4], marks:["X","2","0","3"],
+    bols:["Kta","Dhi","Ta","Dhi","Ta","Dha","–","Ga","Ti","Ta","Ti","Ta","Dha","–"],
+    instrument:"Pakhawaj", genres:"Dhrupad / Dhamar (Holi compositions)" },
+  { name:"Deepchandi", aka:"Chanchar", matras:14, vibhag:[3,4,3,4], marks:["X","2","0","3"],
+    bols:["Dha","Dhin","–","Dha","Dha","Tin","–","Ta","Tin","–","Dha","Dha","Dhin","–"],
+    instrument:"Tabla", genres:"Thumri, semi-classical" },
+  { name:"Rupak", matras:7, vibhag:[3,2,2], marks:["0","2","3"],
+    bols:["Tin","Tin","Na","Dhin","Na","Dhin","Na"],
+    instrument:"Tabla", genres:"Khayal, Bhajan (its sam is khali)" },
+  { name:"Keherwa", matras:8, vibhag:[4,4], marks:["X","0"],
+    bols:["Dha","Ge","Na","Ti","Na","Ka","Dhi","Na"],
+    instrument:"Tabla / Dholak", genres:"Bhajan, Ghazal, Film, Folk, light music" },
+  { name:"Dadra", matras:6, vibhag:[3,3], marks:["X","0"],
+    bols:["Dha","Dhi","Na","Dha","Ti","Na"],
+    instrument:"Tabla / Dholak", genres:"Thumri, Ghazal, Bhajan, light music" },
+];
+function vibhagStarts(t){const s=[];let m=1;for(const len of t.vibhag){s.push(m);m+=len;}return s;}
+function markAt(t,matra){const s=vibhagStarts(t);const i=s.indexOf(matra);return i===-1?"":t.marks[i];}
+function layakari(t,mult){const flat=[];for(let r=0;r<mult;r++)flat.push(...t.bols);const out=[];for(let i=0;i<t.matras;i++)out.push(flat.slice(i*mult,(i+1)*mult));return out;}
+
+/* ===== UI ===== */
+const $=id=>document.getElementById(id);
+let taal=TAALS[0], mult=1, tempo=60, playing=false, audioCtx=null, schedTimer=null, nextTime=0, stepIdx=0, hiTimers=[];
+
+const LAYS=[["Thaah",1],["Dugun",2],["Tigun",3],["Chaugun",4]];
+(function init(){
+  TAALS.forEach((t,i)=>{const o=document.createElement("option");o.value=i;o.textContent=t.name+(t.aka?" ("+t.aka+")":"");$("taalSel").appendChild(o);});
+  $("taalSel").addEventListener("change",e=>{stop();taal=TAALS[+e.target.value];mult=1;syncLay();renderAll();});
+  LAYS.forEach(([lab,m])=>{const b=document.createElement("button");b.textContent=lab+" ·"+m+"×";b.dataset.m=m;
+    b.addEventListener("click",()=>{mult=m;syncLay();renderGrid();if(playing){stop();play();}});$("laybtns").appendChild(b);});
+  $("tempo").addEventListener("input",e=>{tempo=+e.target.value;$("tempoVal").textContent=tempo+" / min";});
+  $("play").addEventListener("click",()=>playing?stop():play());
+  buildTable(); syncLay(); renderAll();
+})();
+function syncLay(){[...$("laybtns").children].forEach(b=>b.classList.toggle("on",+b.dataset.m===mult));}
+
+function renderAll(){
+  $("matraPill").textContent=taal.matras+" matras";
+  $("instrPill").textContent=taal.instrument;
+  $("genre").innerHTML="<b>Used in:</b> "+taal.genres;
+  $("vibhagInfo").innerHTML="<b>Vibhag:</b> "+taal.vibhag.join("+")+"  ·  <b>Claps:</b> "+
+    vibhagStarts(taal).map((m,i)=>taal.marks[i]+"="+m).join("  ")+"   (X sam · numbers tali/clap · 0 khali/wave)";
+  renderGrid();
+}
+function cellClass(taal,matra){const mk=markAt(taal,matra);return mk==="X"?"sam":mk==="0"?"khali":mk?"tali":"";}
+function renderGrid(){
+  const cells=layakari(taal,mult), starts=vibhagStarts(taal);
+  let html='<div class="taal-grid">'; let matra=1;
+  taal.vibhag.forEach((len,vi)=>{
+    const mk=taal.marks[vi];
+    const mkCls=mk==="X"?"sam":mk==="0"?"khali":"";
+    html+='<div class="vibhag"><div class="vmark '+mkCls+'">'+(mk||"&nbsp;")+'</div><div class="vrow">';
+    for(let k=0;k<len;k++){
+      const subs=cells[matra-1].map(b=>b==="–"?"·":b);
+      html+='<div class="matra '+cellClass(taal,matra)+'" data-m="'+matra+'"><span class="mnum">'+matra+'</span><span class="bols">'+subs.join('<i>·</i>')+'</span></div>';
+      matra++;
+    }
+    html+='</div></div>';
+    if(vi<taal.vibhag.length-1) html+='<div class="vsep"></div>';
+  });
+  html+='</div>';
+  $("grid").innerHTML=html;
+}
+function buildTable(){
+  const tb=$("taalTable").querySelector("tbody");
+  tb.innerHTML=TAALS.map(t=>'<tr><td class="nm">'+t.name+'</td><td>'+t.matras+'</td><td class="mono">'+t.vibhag.join("+")+'</td><td>'+t.instrument+'</td><td>'+t.genres+'</td></tr>').join("");
+}
+
+// Complete taal index (names + matra counts). `idx` = index into TAALS for the
+// ones that are fully playable here; the rest are reference-only until their
+// theka/clap structure is confirmed.
+const MORE_TAALS=[
+  {name:"Pauri / Paudi",matras:4},{name:"Ardha Jhaptaal",matras:5},{name:"Jhampak",matras:5},
+  {name:"Soolfakhta",matras:5},{name:"Yamuna",matras:5},{name:"Shashanka",matras:5.5},
+  {name:"Dadra",matras:6,idx:11},{name:"Dakshinatya Rupak",matras:6},{name:"Sasthi",matras:6},
+  {name:"Ardha Jai Taal",matras:6.5},{name:"Moghuli",matras:7},{name:"Pashto",matras:7},
+  {name:"Rupak",matras:7,idx:9},{name:"Saatva",matras:7},{name:"Teevra",matras:7},
+  {name:"Neel Taal",matras:7.5},{name:"Bhajani",matras:8},{name:"Jat Taal",matras:8},
+  {name:"Keherwa",matras:8,idx:10},{name:"Rupakda / Rupakra",matras:8},
+  {name:"Ardha Shikhar Taal",matras:8.5},{name:"Ashta Jhaptaal",matras:8.5},
+  {name:"Matta Taal",matras:9},{name:"Shiva Taal",matras:9},{name:"Kalawati",matras:9.5},
+  {name:"Sunand Taal",matras:9.5},{name:"Jhaptaal",matras:10,idx:5},{name:"Sadra",matras:10},
+  {name:"Soolfaak",matras:10},{name:"Sooltaal",matras:10,idx:6},{name:"Sardha Rupak",matras:10.5},
+  {name:"Chartal-ki-Sawari",matras:11},{name:"Rudra Taal",matras:11},
+  {name:"Ektaal",matras:12,idx:3},{name:"Chautaal",matras:12,idx:4},{name:"Jai Taal",matras:13},
+  {name:"Ada Chautaal",matras:14},{name:"Deepchandi",matras:14,idx:8},{name:"Dhamaar",matras:14,idx:7},
+  {name:"Farodust / Firdost",matras:14},{name:"Jhoomra",matras:14,idx:2},
+  {name:"Pancham Sawari",matras:15},{name:"Chachar",matras:16},{name:"Gajamukha",matras:16},
+  {name:"Addha / Sitarkhani / Punjabi",matras:16},{name:"Teentaal",matras:16,idx:0},
+  {name:"Tilwada",matras:16,idx:1},{name:"Shikhar Taal",matras:17},
+];
+function renderIndex(){
+  const sorted=[...MORE_TAALS].sort((a,b)=>a.matras-b.matras||a.name.localeCompare(b.name));
+  $("allindex").innerHTML=sorted.map(t=>{
+    const star=t.idx!=null?'★':'☆';
+    const cls=t.idx!=null?'idx-play':'idx-ref';
+    return '<button class="idxitem '+cls+'"'+(t.idx!=null?' data-idx="'+t.idx+'"':' disabled')+'>'+
+      '<span class="star">'+star+'</span><span class="iname">'+t.name+'</span><span class="imat">'+t.matras+'</span></button>';
+  }).join("");
+  $("allindex").querySelectorAll(".idx-play").forEach(b=>b.addEventListener("click",()=>{
+    const s=$("taalSel");s.value=b.dataset.idx;s.dispatchEvent(new Event("change"));window.scrollTo({top:0,behavior:"smooth"});
+  }));
+}
+
+/* ===== audio: scheduled bol click-track ===== */
+function bolSound(ctx, bol, when, accent){
+  const b=(bol||"").toLowerCase();
+  if(b==="–"||b===""){return;}
+  let freq=400,dur=0.09,type="sine",gain=0.28;
+  if(/^(dha|dhi|dhin|ghe|ge|din|dhage|ga)/.test(b)){freq=165;dur=0.17;gain=0.34;}       // resonant
+  else if(/^(na|ta|tin|tu|tun)/.test(b)){freq=400;dur=0.09;gain=0.26;}                    // sharp
+  else if(/^(ka|kat|kta|kit|tir|trkt|tita|kata|gadi|gina)/.test(b)){freq=640;dur=0.045;type="square";gain=0.16;} // ticks
+  const o=ctx.createOscillator(),g=ctx.createGain();
+  o.type=type;o.frequency.value=freq;
+  g.gain.setValueAtTime(0.0001,when);
+  g.gain.exponentialRampToValueAtTime(accent?gain*1.7:gain,when+0.004);
+  g.gain.exponentialRampToValueAtTime(0.0001,when+dur);
+  o.connect(g).connect(ctx.destination);o.start(when);o.stop(when+dur+0.03);
+}
+function play(){
+  if(playing)return; playing=true; $("play").textContent="■ Stop"; $("play").classList.add("on");
+  audioCtx=new (window.AudioContext||window.webkitAudioContext)();
+  nextTime=audioCtx.currentTime+0.12; stepIdx=0; scheduler();
+}
+function stop(){
+  playing=false; $("play").textContent="▶ Play"; $("play").classList.remove("on");
+  if(schedTimer)clearTimeout(schedTimer);
+  hiTimers.forEach(t=>clearTimeout(t)); hiTimers=[];
+  document.querySelectorAll(".matra.hit").forEach(c=>c.classList.remove("hit"));
+  if(audioCtx)audioCtx.close();
+}
+function scheduler(){
+  if(!playing)return;
+  const flat=layakari(taal,mult).flat();     // mult*matras sub-bols
+  const total=flat.length;
+  const matraDur=60/tempo, sub=matraDur/mult;
+  while(nextTime < audioCtx.currentTime+0.25){
+    const s=stepIdx%total;
+    const matraIndex=Math.floor(s/mult)+1;
+    const subInMatra=s%mult;
+    const mk=markAt(taal,matraIndex);
+    const accent=(subInMatra===0)&&(mk!=="");  // accent vibhag starts (sam loudest handled by sam being a mark)
+    bolSound(audioCtx, flat[s], nextTime, accent);
+    const delayMs=(nextTime-audioCtx.currentTime)*1000;
+    if(subInMatra===0){ const mi=matraIndex; hiTimers.push(setTimeout(()=>highlight(mi),Math.max(0,delayMs))); }
+    nextTime+=sub; stepIdx++;
+  }
+  schedTimer=setTimeout(scheduler,25);
+}
+function highlight(matra){
+  document.querySelectorAll(".matra.hit").forEach(c=>c.classList.remove("hit"));
+  const c=document.querySelector('.matra[data-m="'+matra+'"]'); if(c)c.classList.add("hit");
+}
+renderIndex(); // after MORE_TAALS is initialized
+window.__taalTest=()=>({taals:TAALS.length, teentaalDugun:layakari(TAALS[0],2)[1].join("·")});
+</script>
+</body>
+</html>
