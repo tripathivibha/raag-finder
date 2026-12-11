@@ -466,7 +466,6 @@ function _noise(ctx,when,dur,freq,q,gain){
 function stroke(ctx,bol,when,o){
   const b=(bol||"").toLowerCase();if(b==="–"||b==="")return;
   const tabla=o.instrument!=="pakhawaj", L=o.level||1;
-  if(tabla && window.SampleAudio){ if(SampleAudio.tabla(bol, when, o.khali?0.6:L)) return; }
   const bassBol=/^(dha|dhi|dhin|ghe|ge|din|dhage|ga)/.test(b);
   const hasBass=bassBol && !o.khali;                                   // khali = bass-less (dayan only)
   const closed=/^(ka|kat|kta|kit|tir|trkt|tita|kata|gadi|gina|ke|te)/.test(b);
@@ -476,13 +475,13 @@ function stroke(ctx,bol,when,o){
   } else if(ring){
     const open=/tin|dhin|din/.test(b);
     if(tabla){
-      // Dayan is tuned and its overtones are ~HARMONIC — that quasi-harmonic
-      // mode series is what makes tabla pitched ("tun"), not a bell/clave.
-      const f=330;                                    // tuned dayan (~E4)
-      const dur=open?0.52:0.20;                        // Tin/Dhin ring long; Na/Ta short
-      [[1,1.0],[2,0.62],[3,0.42],[4,0.26],[5,0.15],[6,0.08]].forEach(([h,amp],i)=>
-        _tone(ctx,when,f*h,f*h,dur*Math.pow(0.80,i),amp*0.24*L,"sine"));
-      _noise(ctx,when,0.008,f*6,3,0.09*L);             // sharp attack "chik"
+      // Dayan: quasi-harmonic (slightly stretched) modes with SLOW decay so it
+      // rings and sings ("tun") — the long ring is what removes the staccato feel.
+      const f=320;                                     // tuned dayan
+      const dur=open?0.80:0.42;                         // Tin/Dhin long ring; Na/Ta medium (was 0.20)
+      [[1,1.0],[2.0,0.55],[2.72,0.34],[3.9,0.18],[5.25,0.08]].forEach(([h,amp],i)=>
+        _tone(ctx,when,f*h,f*h,dur*Math.pow(0.87,i),amp*0.22*L,"sine"));
+      _noise(ctx,when,0.006,f*6,4,0.06*L);              // crisp "chik" attack
     } else {
       const f=190, dur=open?0.44:0.26;                 // pakhawaj: lower, woodier, boomy
       [[1,1.0],[2,0.5],[3,0.28],[4,0.14]].forEach(([h,amp],i)=>
@@ -493,9 +492,9 @@ function stroke(ctx,bol,when,o){
   }
   if(hasBass){
     if(tabla){
-      const f0=150,f1=66,dur=0.34;
-      _tone(ctx,when,f0,f1,dur,0.40*L,"sine");                       // bayan "goong" bend
-      _tone(ctx,when,f0*2,f1*2,dur*0.50,0.08*L,"sine");              // warmth
+      const f0=160,f1=70,dur=0.52;                                   // longer "goong" ring
+      _tone(ctx,when,f0,f1,dur,0.42*L,"sine");                       // bayan pitch-bend
+      _tone(ctx,when,f0*2,f1*2,dur*0.45,0.07*L,"sine");              // warmth
     } else {                                             // boomier pakhawaj bass
       const f0=104,f1=42,dur=0.56;
       _tone(ctx,when,f0,f1,dur,0.46*L,"sine");
@@ -504,15 +503,12 @@ function stroke(ctx,bol,when,o){
     }
   }
 }
-async function play(){
+function play(){
   if(playing)return; playing=true; $("play").textContent="■ Stop"; $("play").classList.add("on");
   audioCtx=new (window.AudioContext||window.webkitAudioContext)();
   master=audioCtx.createDynamicsCompressor(); master.connect(audioCtx.destination);
   try{ if(audioCtx.state==="suspended") audioCtx.resume(); }catch(e){}
   try{ const _b=audioCtx.createBuffer(1,1,22050),_s=audioCtx.createBufferSource(); _s.buffer=_b; _s.connect(audioCtx.destination); _s.start(0); }catch(e){}  // iOS unlock (sync, in-gesture)
-  if(window.SampleAudio){ SampleAudio.useContext(audioCtx,master);
-    try{ await Promise.all([SampleAudio.load("tabla_bass"),SampleAudio.load("tabla_ring"),SampleAudio.load("tabla_closed")]); }catch(e){} }
-  if(!playing)return;
   nextTime=audioCtx.currentTime+0.12; stepIdx=0; scheduler();
 }
 function stop(){
