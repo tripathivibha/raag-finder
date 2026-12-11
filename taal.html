@@ -130,6 +130,190 @@
 </main>
 
 <script>
+/* ===== embedded tabla samples ===== */
+window.__SAMPLES={"tabla_bass":{"b64":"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"},"tabla_ring":{"b64":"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"},"tabla_closed":{"b64":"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"}};
+/* sample_audio.js — real Indian-instrument playback from embedded samples.
+   Tanpura (looped drone, repitched), harmonium (looped reed, repitched),
+   tabla (bass/ring/closed exemplars sliced from a live loop, layered per bol).
+   Everything degrades to the page's synth fallback if decode fails or a
+   sample is missing. Pitch base: tanpura/harmonium sampled at ~F3 (174.6 Hz). */
+(function(){
+  var S = window.__SAMPLES || {};
+  var actx = null, bufs = {}, ready = {}, master = null, external = false;
+  function useContext(c, m){ actx = c; master = m || c.destination; external = true; }
+  function ctx(){
+    if(!actx){
+      actx = new (window.AudioContext||window.webkitAudioContext)();
+      master = actx.createGain(); master.gain.value = 1.0; master.connect(actx.destination);
+    }
+    if(actx.state === "suspended" && typeof actx.startRendering !== "function"){ try{ actx.resume(); }catch(e){} }
+    return actx;
+  }
+  function b64buf(b64){
+    var bin = atob(b64), u8 = new Uint8Array(bin.length);
+    for(var i=0;i<bin.length;i++) u8[i] = bin.charCodeAt(i);
+    return u8.buffer;
+  }
+  function decode(b64){
+    return new Promise(function(res){
+      try{ ctx().decodeAudioData(b64buf(b64), function(ab){ res(ab); }, function(){ res(null); }); }
+      catch(e){ res(null); }
+    });
+  }
+  function load(name){
+    if(ready[name]) return ready[name];
+    var s = S[name];
+    if(!s){ bufs[name]=null; ready[name]=Promise.resolve(null); return ready[name]; }
+    // harmonium is a multi-sample: an array of {hz, b64} across the range,
+    // so each swara is reached by repitching the NEAREST note (<~1 semitone)
+    // instead of stretching one sample across two octaves.
+    if(name === "harmonium" && s.samples){
+      ready[name] = Promise.all(s.samples.map(function(smp){
+        return decode(smp.b64).then(function(ab){ return ab?{hz:smp.hz, buf:ab}:null; });
+      })).then(function(arr){
+        arr = arr.filter(Boolean).sort(function(a,b){return a.hz-b.hz;});
+        bufs[name] = arr.length ? arr : null; return bufs[name];
+      });
+      return ready[name];
+    }
+    ready[name] = decode(s.b64).then(function(ab){ bufs[name]=ab; return ab; });
+    return ready[name];
+  }
+  function warm(){ ["tanpura","harmonium","tabla_bass","tabla_ring","tabla_closed"].forEach(load); }
+
+  // ---- harmonium: play a swara at freqHz for dur seconds. Picks the nearest
+  //      sampled note so the repitch is tiny (no "chipmunk" timbre warp), and
+  //      loops the steady middle so duration is free of the sample length. ----
+  function harmonium(freqHz, when, dur, gain){
+    var arr = bufs.harmonium; if(!arr || !arr.length) return false;
+    // Pick the sample whose PITCH-CLASS is closest — i.e. smallest repitch once
+    // whole octaves are removed. A high note then rides a lower sample shifted by
+    // exact octaves (clean 2:1) plus a residual under ~1 semitone, instead of an
+    // arbitrary octave-plus stretch that warps the reed timbre.
+    var best = arr[0], bd = 1e9;
+    for(var i=0;i<arr.length;i++){
+      var r = 1200*Math.log(freqHz/arr[i].hz)/Math.LN2;   // total cents
+      var rf = Math.abs(r - 1200*Math.round(r/1200));      // residual after octaves
+      if(rf < bd){ bd = rf; best = arr[i]; }
+    }
+    var buf = best.buf;
+    var c = ctx(); when = when||c.currentTime; dur = dur||0.5; gain = gain==null?0.9:gain;
+    var src = c.createBufferSource(); src.buffer = buf;
+    src.playbackRate.value = freqHz / best.hz;
+    // loop the steady centre so the faded edges never sit in the loop seam
+    if(buf.duration > 0.22){ src.loop = true; src.loopStart = 0.05; src.loopEnd = buf.duration - 0.05; }
+    var g = c.createGain();
+    var a = Math.min(0.03, dur*0.2), r = Math.min(0.10, dur*0.4);
+    g.gain.setValueAtTime(0.0001, when);
+    g.gain.exponentialRampToValueAtTime(gain, when+a);
+    g.gain.setValueAtTime(gain, when+Math.max(a, dur-r));
+    g.gain.exponentialRampToValueAtTime(0.0001, when+dur);
+    src.connect(g); g.connect(master);
+    src.start(when); src.stop(when+dur+0.02);
+    return true;
+  }
+
+  // ---- tanpura: continuous drone. Four strings Pa.(low) Sa Sa Sa.(low),
+  //      each a looped repitch of the sample, gently plucked in a cycle. ----
+  var drone = null;
+  function startDrone(saHz){
+    var buf = bufs.tanpura; if(!buf) return false;
+    stopDrone();
+    var c = ctx(); var base = S.tanpura.saHz||174.6;
+    // string pitches relative to chosen Sa (Hz): Pa below, Sa, Sa, Sa below
+    var sa = saHz;
+    var strings = [ sa*0.75 /*Pa.*/, sa, sa, sa*0.5 /*Sa.*/ ];
+    var busG = c.createGain(); busG.gain.value = 0.0; busG.connect(master);
+    busG.gain.setValueAtTime(0.0001, c.currentTime);
+    busG.gain.exponentialRampToValueAtTime(0.5, c.currentTime+1.2);
+    var voices = strings.map(function(f){
+      var src = c.createBufferSource(); src.buffer = buf; src.loop = true;
+      src.playbackRate.value = f/base;
+      var g = c.createGain(); g.gain.value = 0.9;
+      // jawari shimmer
+      var pk = c.createBiquadFilter(); pk.type="peaking"; pk.frequency.value=2000; pk.Q.value=1.1; pk.gain.value=7;
+      src.connect(pk); pk.connect(g); g.connect(busG);
+      src.start(c.currentTime + Math.random()*0.15);
+      return {src:src, g:g};
+    });
+    // slow swell LFO on the whole drone
+    var lfo = c.createOscillator(); lfo.frequency.value = 0.22;
+    var lg = c.createGain(); lg.gain.value = 0.08;
+    lfo.connect(lg); lg.connect(busG.gain); lfo.start();
+    // gentle re-pluck cycle so it breathes like a real tanpura
+    var idx = 0, timer = setInterval(function(){
+      if(!drone) return;
+      var v = voices[idx % voices.length]; idx++;
+      try{
+        var now = c.currentTime;
+        v.g.gain.cancelScheduledValues(now);
+        v.g.gain.setValueAtTime(v.g.gain.value, now);
+        v.g.gain.exponentialRampToValueAtTime(1.15, now+0.05);
+        v.g.gain.exponentialRampToValueAtTime(0.9, now+1.6);
+      }catch(e){}
+    }, 1100);
+    drone = { voices:voices, busG:busG, lfo:lfo, timer:timer };
+    return true;
+  }
+  function stopDrone(){
+    if(!drone) return;
+    var c = ctx(), d = drone; drone = null;
+    try{
+      d.busG.gain.cancelScheduledValues(c.currentTime);
+      d.busG.gain.setValueAtTime(d.busG.gain.value, c.currentTime);
+      d.busG.gain.exponentialRampToValueAtTime(0.0001, c.currentTime+0.5);
+    }catch(e){}
+    clearInterval(d.timer);
+    setTimeout(function(){
+      try{ d.lfo.stop(); }catch(e){}
+      d.voices.forEach(function(v){ try{ v.src.stop(); }catch(e){} });
+    }, 600);
+  }
+
+  // ---- tabla: play one of the sliced exemplars, optionally layered. ----
+  function one(name, when, gain, rate){
+    var buf = bufs[name]; if(!buf) return false;
+    var c = ctx();
+    var src = c.createBufferSource(); src.buffer = buf; src.playbackRate.value = rate||1;
+    var g = c.createGain(); g.gain.value = gain==null?1:gain;
+    src.connect(g); g.connect(master); src.start(when||c.currentTime);
+    return true;
+  }
+  // bol → which layers (bass resonant / ring open-treble / closed-damped)
+  // level: sam>tali>khali scales the gain; khali also drops the bass layer.
+  function tabla(bol, when, level){
+    if(!bufs.tabla_bass && !bufs.tabla_ring && !bufs.tabla_closed) return false;
+    var c = ctx(); when = when||c.currentTime; level = level==null?1:level;
+    var b = (bol||"").toLowerCase().replace(/[^a-z]/g,"");
+    var bass=0, ring=0, closed=0;
+    // resonant two-handed strokes
+    if(/^(dha|dhin|dhe|dhet)/.test(b)){ bass=1; ring=1; }
+    else if(/^(ge|ga|gha|ghe|ka$)/.test(b)){ bass=1; }           // left-hand bass
+    else if(/^(na|ta|tin|tun|taa|din|dim)/.test(b)){ ring=1; }    // right-hand ring
+    else if(/^(ke|ki|te|te|ti|ra|kat|tr|kr|ne|re)/.test(b)){ closed=1; } // damped
+    else { ring=0.9; }                                           // default pitched
+    var khali = level < 0.8;
+    if(khali){ bass *= 0.0; ring *= 0.85; }   // khali = no bass boom, lighter ring
+    var both = bass && ring;                  // Dha/Dhin: duck the ring so the
+    var OUT = 0.5;                            // output trim: keeps the loudest
+    if(bass)   one("tabla_bass",   when, OUT*0.92*bass*level);    // (sam Dha) ~-2 dBFS
+    if(ring)   one("tabla_ring",   when, OUT*(both?0.62:0.82)*ring*level);  // pre-compressor
+    if(closed) one("tabla_closed", when, OUT*0.85*closed*level*(khali?0.8:1));
+    return (bass||ring||closed) ? true : false;
+  }
+
+  window.SampleAudio = {
+    ctx:ctx, useContext:useContext, load:load, warm:warm,
+    has:function(n){ return !!S[n]; },
+    anyTabla:function(){ return !!(S.tabla_bass||S.tabla_ring||S.tabla_closed); },
+    ready:function(n){ return bufs[n]!==undefined ? bufs[n] : null; },
+    harmonium:harmonium, startDrone:startDrone, stopDrone:stopDrone, tabla:tabla
+  };
+})();
+
+</script>
+
+<script>
 /* ===== taal engine (tested in Node as taal_core.js) ===== */
 const TAALS=[
   { name:"Teentaal", aka:"Trital", matras:16, vibhag:[4,4,4,4], marks:["X","2","0","3"],
@@ -282,6 +466,7 @@ function _noise(ctx,when,dur,freq,q,gain){
 function stroke(ctx,bol,when,o){
   const b=(bol||"").toLowerCase();if(b==="–"||b==="")return;
   const tabla=o.instrument!=="pakhawaj", L=o.level||1;
+  if(tabla && window.SampleAudio){ if(SampleAudio.tabla(bol, when, o.khali?0.6:L)) return; }
   const bassBol=/^(dha|dhi|dhin|ghe|ge|din|dhage|ga)/.test(b);
   const hasBass=bassBol && !o.khali;                                   // khali = bass-less (dayan only)
   const closed=/^(ka|kat|kta|kit|tir|trkt|tita|kata|gadi|gina|ke|te)/.test(b);
@@ -290,20 +475,20 @@ function stroke(ctx,bol,when,o){
     _noise(ctx,when, tabla?0.04:0.075, tabla?1900:760, tabla?3.5:1.6, (tabla?0.17:0.20)*L);
   } else if(ring){
     const open=/tin|dhin|din/.test(b);
-    if(tabla){                                           // brighter + warmer tabla
-      const f=340, dur=open?0.40:0.16;
-      _tone(ctx,when,f,f,dur,0.27*L,"sine");
-      _tone(ctx,when,f*2.80,f*2.80,dur*0.60,0.13*L,"sine");          // metallic ring
-      _tone(ctx,when,f*5.30,f*5.30,dur*0.33,0.07*L,"sine");          // bright shimmer
-      _tone(ctx,when,f*7.80,f*7.80,dur*0.18,0.035*L,"sine");
-      _tone(ctx,when,f*0.5, f*0.5, dur*0.50,0.06*L,"sine");          // warmth (sub-octave)
-      _noise(ctx,when,0.010,f*5,2.5,0.13*L);                         // crisp attack "chik"
-    } else {                                             // darker, woodier pakhawaj ring
-      const f=200, dur=open?0.34:0.22;
-      _tone(ctx,when,f,f,dur,0.30*L,"sine");
-      _tone(ctx,when,f*2.1,f*2.1,dur*0.50,0.09*L,"triangle");
-      _tone(ctx,when,f*0.5,f*0.5,dur*0.70,0.13*L,"sine");            // low body
-      _noise(ctx,when,0.012,f*3,1.5,0.07*L);
+    if(tabla){
+      // Dayan is tuned and its overtones are ~HARMONIC — that quasi-harmonic
+      // mode series is what makes tabla pitched ("tun"), not a bell/clave.
+      const f=330;                                    // tuned dayan (~E4)
+      const dur=open?0.52:0.20;                        // Tin/Dhin ring long; Na/Ta short
+      [[1,1.0],[2,0.62],[3,0.42],[4,0.26],[5,0.15],[6,0.08]].forEach(([h,amp],i)=>
+        _tone(ctx,when,f*h,f*h,dur*Math.pow(0.80,i),amp*0.24*L,"sine"));
+      _noise(ctx,when,0.008,f*6,3,0.09*L);             // sharp attack "chik"
+    } else {
+      const f=190, dur=open?0.44:0.26;                 // pakhawaj: lower, woodier, boomy
+      [[1,1.0],[2,0.5],[3,0.28],[4,0.14]].forEach(([h,amp],i)=>
+        _tone(ctx,when,f*h,f*h,dur*Math.pow(0.82,i),amp*0.26*L,"sine"));
+      _tone(ctx,when,f*0.5,f*0.5,dur*0.7,0.12*L,"sine"); // low body boom
+      _noise(ctx,when,0.012,f*3,1.5,0.06*L);
     }
   }
   if(hasBass){
@@ -319,10 +504,13 @@ function stroke(ctx,bol,when,o){
     }
   }
 }
-function play(){
+async function play(){
   if(playing)return; playing=true; $("play").textContent="■ Stop"; $("play").classList.add("on");
   audioCtx=new (window.AudioContext||window.webkitAudioContext)();
   master=audioCtx.createDynamicsCompressor(); master.connect(audioCtx.destination);
+  if(window.SampleAudio){ SampleAudio.useContext(audioCtx,master);
+    try{ await Promise.all([SampleAudio.load("tabla_bass"),SampleAudio.load("tabla_ring"),SampleAudio.load("tabla_closed")]); }catch(e){} }
+  if(!playing)return;
   nextTime=audioCtx.currentTime+0.12; stepIdx=0; scheduler();
 }
 function stop(){
