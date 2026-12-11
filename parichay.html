@@ -704,7 +704,7 @@ function selectRaag(name){
 }
 
 /* ===== harmonium synth ===== */
-function ensureAudio(){ if(!audioCtx){audioCtx=new (window.AudioContext||window.webkitAudioContext)();master=audioCtx.createDynamicsCompressor();master.connect(audioCtx.destination); if(window.SampleAudio){SampleAudio.useContext(audioCtx,master);SampleAudio.warm();} } if(audioCtx.state==="suspended"){try{audioCtx.resume();}catch(e){}} }
+function ensureAudio(){ if(!audioCtx){audioCtx=new (window.AudioContext||window.webkitAudioContext)();master=audioCtx.createDynamicsCompressor();master.connect(audioCtx.destination); if(window.SampleAudio){SampleAudio.useContext(audioCtx,master);SampleAudio.warm();} } if(audioCtx.state==="suspended"){try{audioCtx.resume();}catch(e){}} if(!audioCtx.__unlocked){try{const _b=audioCtx.createBuffer(1,1,22050),_s=audioCtx.createBufferSource();_s.buffer=_b;_s.connect(audioCtx.destination);_s.start(0);audioCtx.__unlocked=true;}catch(e){}} }
 // Harmonium = free-reed organ: buzzy double-reed (detuned sawtooths) + square for
 // odd harmonics, a reed-formant peak for nasality, and a bellows tremolo.
 function harmoniumNote(f,when,dur,gain){

@@ -508,6 +508,8 @@ async function play(){
   if(playing)return; playing=true; $("play").textContent="■ Stop"; $("play").classList.add("on");
   audioCtx=new (window.AudioContext||window.webkitAudioContext)();
   master=audioCtx.createDynamicsCompressor(); master.connect(audioCtx.destination);
+  try{ if(audioCtx.state==="suspended") audioCtx.resume(); }catch(e){}
+  try{ const _b=audioCtx.createBuffer(1,1,22050),_s=audioCtx.createBufferSource(); _s.buffer=_b; _s.connect(audioCtx.destination); _s.start(0); }catch(e){}  // iOS unlock (sync, in-gesture)
   if(window.SampleAudio){ SampleAudio.useContext(audioCtx,master);
     try{ await Promise.all([SampleAudio.load("tabla_bass"),SampleAudio.load("tabla_ring"),SampleAudio.load("tabla_closed")]); }catch(e){} }
   if(!playing)return;
