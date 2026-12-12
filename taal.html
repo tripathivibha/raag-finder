@@ -81,6 +81,24 @@
   .idxitem .iname{flex:1 1 auto} .idxitem .imat{font-family:"IBM Plex Mono",monospace;color:var(--muted);font-size:.8rem}
   footer{font-size:.78rem;color:var(--muted);margin-top:4px}
   a{color:var(--accent)}
+  #vibhajan{margin-top:18px;border-top:1px dashed var(--line);padding-top:14px}
+  .vib-head{font-size:.92rem;margin-bottom:12px}
+  .vib-sub{color:var(--muted);font-size:.82rem}
+  .vib-flow{display:flex;flex-wrap:wrap;gap:12px 14px}
+  .vib-group{display:flex;flex-wrap:wrap;gap:5px;padding-left:10px;border-left:3px solid var(--line)}
+  .vib-group.g-sam{border-left-color:var(--sam)}
+  .vib-group.g-khali{border-left-color:var(--khali);border-left-style:dashed}
+  .vib-group.g-tali{border-left-color:var(--tali)}
+  .vib-m{display:flex;flex-direction:column;align-items:center;min-width:34px;padding:0 7px 3px;border-bottom:2px solid var(--line)}
+  .vib-clap{font-family:"IBM Plex Mono",monospace;font-size:.72rem;font-weight:700;color:var(--muted);height:15px;line-height:15px}
+  .vib-group.g-sam .vib-clap{color:var(--sam)} .vib-group.g-khali .vib-clap{color:var(--khali)} .vib-group.g-tali .vib-clap{color:var(--tali)}
+  .vib-b{font-family:"IBM Plex Mono",monospace;font-weight:600;font-size:.95rem;white-space:nowrap;padding:4px 0 2px}
+  .vib-n{font-size:.6rem;color:var(--muted)}
+  .vib-b .sb{padding:0 1px;border-radius:4px}
+  .vib-b .sb.cyc{color:var(--sam);font-weight:700}
+  .cyc-mk{font-style:normal;font-size:.72em;margin-right:1px}
+  .cyc-key{color:var(--sam);font-weight:600}
+  .vib-m.m-cyc{background:var(--chip);border-radius:7px 7px 0 0}
 </style>
 </head>
 <body>
@@ -88,7 +106,7 @@
   <header>
     <p class="eyebrow">Hindustani Rhythm</p>
     <h1>Taal Lab</h1>
-    <p class="sub">Pick a taal to see its matras, vibhag (clap structure) and theka bols — then generate <b>dugun / tigun / chaugun</b> layakari and play synthesized <b>tabla / pakhawaj</b> to practice along. <a href="./index.html">← Raag Finder</a> · <a href="./parichay.html">Raag Parichay →</a></p>
+    <p class="sub">Pick a taal to see its matras, vibhag (clap structure) and theka bols — then generate <b>dugun / tigun / chaugun</b> layakari and play real <b>tabla</b> (pakhawaj for its taals) to practice along. <a href="./index.html">← Raag Finder</a> · <a href="./parichay.html">Raag Parichay</a> · <a href="./mastery.html">Raag Mastery 🎓 →</a></p>
   </header>
 
   <section class="card">
@@ -106,13 +124,14 @@
     <h2>Theka &amp; layakari</h2>
     <div class="laybtns" id="laybtns"></div>
     <div id="grid"></div>
+    <div id="vibhajan"></div>
     <div class="row" style="margin-top:16px">
       <button id="play" class="play">▶ Play</button>
       <div class="slider"><label for="tempo">Lay</label>
         <input id="tempo" type="range" min="30" max="200" value="60">
         <span class="pill" id="tempoVal">60 / min</span></div>
     </div>
-    <p class="meta" style="margin-top:8px">Synthesized <b>tabla</b> or <b>pakhawaj</b> (by the taal's instrument): bass "goong" for Dha/Dhin, ringing Tin, closed Kit/Ka, and a <b>lighter bass-dropped khali</b> section. Sam &amp; tali accented. Synthesized tones, not sampled recordings.</p>
+    <p class="meta" style="margin-top:8px"><b>Tabla</b> plays real recorded strokes (mmiron, CC0) layered the player's way — Dha = Ge + Na, Dhin = Ge + Tun; <b>pakhawaj</b> taals use synthesized tones. Sam &amp; tali accented, <b>khali</b> lighter. The vibhajan above shows each lay's bols divided across the matras.</p>
   </section>
 
   <section class="card">
@@ -435,7 +454,34 @@ function renderGrid(){
     if(vi<taal.vibhag.length-1) html+='<div class="vsep"></div>';
   });
   html+='</div>';
-  $("grid").innerHTML=html;
+  $("grid").innerHTML=html; renderVibhajan();
+}
+// Theka vibhajan notation: the chosen lay's bols grouped per matra, matras grouped
+// per vibhag, with clap marks (X sam / number tali / 0 khali) — the proper division.
+function renderVibhajan(){
+  const host=$("vibhajan"); if(!host)return;
+  const cells=layakari(taal,mult);
+  const L=taal.matras, cyc=new Set(); for(let r=1;r<mult;r++)cyc.add(r*L);
+  const total=taal.matras*mult;
+  const layName=(LAYS.find(l=>l[1]===mult)||["Thaah",mult])[0];
+  let html='<div class="vib-head"><b>Vibhajan \u2014 '+layName+' ('+mult+'\u00d7)</b> <span class="vib-sub">theka \u00d7'+mult+' \u00b7 '+mult+' bol'+(mult>1?'s':'')+'/matra \u00b7 '+total+' bols across '+taal.matras+' matras'+(mult>1?' \u00b7 <span class="cyc-key">\u21bb theka restarts (internal sam)</span>':'')+'</span></div><div class="vib-flow">';
+  let matra=1;
+  taal.vibhag.forEach((len,vi)=>{
+    const mk=taal.marks[vi];
+    const gcls=mk==="X"?"g-sam":mk==="0"?"g-khali":"g-tali";
+    html+='<div class="vib-group '+gcls+'">';
+    for(let k=0;k<len;k++){
+      const bolsHtml=cells[matra-1].map(function(b,si){
+        const fi=(matra-1)*mult+si, txt=(b==="\u2013"||b==="-")?"\u00b7":b, isc=cyc.has(fi);
+        return '<span class="sb'+(isc?" cyc":"")+'"'+(isc?' title="theka restarts \u2014 cycle '+(fi/L+1)+' sam"':'')+'>'+(isc?'<i class="cyc-mk">\u21bb</i>':'')+txt+'</span>';
+      }).join(' ');
+      html+='<div class="vib-m'+(cyc.has((matra-1)*mult)?" m-cyc":"")+'"><span class="vib-clap">'+(k===0?(mk||'&nbsp;'):'&nbsp;')+'</span><span class="vib-b">'+bolsHtml+'</span><span class="vib-n">'+matra+'</span></div>';
+      matra++;
+    }
+    html+='</div>';
+  });
+  html+='</div>';
+  host.innerHTML=html;
 }
 function buildTable(){
   const tb=$("taalTable").querySelector("tbody");
@@ -541,6 +587,11 @@ function stroke(ctx,bol,when,o){
     }
   }
 }
+function cycleAccent(ctx,when){
+  // soft bright "ting" marking the internal sam where the theka restarts
+  _tone(ctx,when,1320,1320,0.13,0.085,"sine");
+  _tone(ctx,when,1980,1980,0.09,0.045,"sine");
+}
 function play(){
   if(playing)return; playing=true; $("play").textContent="■ Stop"; $("play").classList.add("on");
   audioCtx=new (window.AudioContext||window.webkitAudioContext)();
@@ -571,7 +622,11 @@ function scheduler(){
     let level=1.0;                              // sam loudest, tali strong, khali lighter
     if(subInMatra===0){ if(mk==="X")level=1.35; else if(mk==="0")level=0.68; else if(mk!=="")level=1.15; }
     if(khaliSection)level=Math.min(level,0.72); // whole khali section is lighter (bass dropped in stroke)
-    stroke(audioCtx, flat[s], nextTime, {instrument:instrumentOf(taal), level, khali:khaliSection});
+    const cycSam=(s>0 && s % taal.matras===0);  // internal theka restart in dugun/tigun/chaugun
+    let khaliFlag=khaliSection;
+    if(cycSam){ level=Math.max(level,1.4); khaliFlag=false; }   // accent it like a sam: full stroke, louder
+    stroke(audioCtx, flat[s], nextTime, {instrument:instrumentOf(taal), level, khali:khaliFlag});
+    if(cycSam) cycleAccent(audioCtx, nextTime);
     const delayMs=(nextTime-audioCtx.currentTime)*1000;
     if(subInMatra===0){ const mi=matraIndex; hiTimers.push(setTimeout(()=>highlight(mi),Math.max(0,delayMs))); }
     nextTime+=sub; stepIdx++;
