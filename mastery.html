@@ -174,11 +174,17 @@ window.__SAMPLES={"harmonium":{"samples":[{"hz":65.4,"b64":"SUQzBAAAAAAAI1RTU0UA
     // whole octaves are removed. A high note then rides a lower sample shifted by
     // exact octaves (clean 2:1) plus a residual under ~1 semitone, instead of an
     // arbitrary octave-plus stretch that warps the reed timbre.
+    // Pick the ABSOLUTE nearest sample (dense set → tiny repitch, no aliasing).
     var best = arr[0], bd = 1e9;
     for(var i=0;i<arr.length;i++){
-      var r = 1200*Math.log(freqHz/arr[i].hz)/Math.LN2;   // total cents
-      var rf = Math.abs(r - 1200*Math.round(r/1200));      // residual after octaves
-      if(rf < bd){ bd = rf; best = arr[i]; }
+      var r = Math.abs(1200*Math.log(freqHz/arr[i].hz)/Math.LN2);
+      if(r < bd){ bd = r; best = arr[i]; }
+    }
+    // Only when the target is outside the sampled range (nearest > ~a tritone)
+    // fall back to octave-folding so the repitch stays within an octave.
+    if(bd > 600){
+      var bf = 1e9;
+      for(var j=0;j<arr.length;j++){ var rr=1200*Math.log(freqHz/arr[j].hz)/Math.LN2, rf=Math.abs(rr-1200*Math.round(rr/1200)); if(rf<bf){bf=rf;best=arr[j];} }
     }
     var buf = best.buf;
     var c = ctx(); when = when||c.currentTime; dur = dur||0.5; gain = gain==null?0.9:gain;
@@ -186,13 +192,15 @@ window.__SAMPLES={"harmonium":{"samples":[{"hz":65.4,"b64":"SUQzBAAAAAAAI1RTU0UA
     src.playbackRate.value = freqHz / best.hz;
     // samples are pre-rendered as seamless crossfade loops, so loop the whole buffer
     src.loop = true; src.loopStart = 0; src.loopEnd = buf.duration;
+    // gentle lowpass tames the reed's buzz/any resampling edge
+    var lp = c.createBiquadFilter(); lp.type="lowpass"; lp.frequency.value=5200; lp.Q.value=0.4;
     var g = c.createGain();
     g.gain.setValueAtTime(0.0001, when);
     g.gain.exponentialRampToValueAtTime(gain, when+0.04);          // soft reed attack
     g.gain.setValueAtTime(gain, when+Math.max(0.06, dur));         // hold the full note
-    g.gain.exponentialRampToValueAtTime(0.0001, when+dur+0.18);    // release overlaps next (legato)
-    src.connect(g); g.connect(master);
-    src.start(when); src.stop(when+dur+0.22);
+    g.gain.exponentialRampToValueAtTime(0.0001, when+dur+0.08);    // short release (less note-clash)
+    src.connect(lp); lp.connect(g); g.connect(master);
+    src.start(when); src.stop(when+dur+0.12);
     return true;
   }
 
