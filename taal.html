@@ -408,6 +408,12 @@ const TAALS=[
   { name:"Dadra", matras:6, vibhag:[3,3], marks:["X","0"],
     bols:["Dha","Dhi","Na","Dha","Ti","Na"],
     instrument:"Tabla / Dholak", genres:"Thumri, Ghazal, Bhajan, light music" },
+  { name:"Teevra", aka:"Tevra", matras:7, vibhag:[3,2,2], marks:["X","2","3"],
+    bols:["Dha","Din","Ta","Tit","Kata","Gadi","Gan"],
+    instrument:"Tabla / Pakhawaj", genres:"Dhrupad, instrumental gats (no khali — all claps)" },
+  { name:"Ada Chautaal", aka:"Ara Chautaal", matras:14, vibhag:[2,2,2,2,2,2,2], marks:["X","0","2","0","3","4","0"],
+    bols:["Dhin","Trkt","Dhin","Na","Tu","Na","Kat","Ta","Dhin","Dhin","Na","Dhin","Dhin","Na"],
+    instrument:"Pakhawaj / Tabla", genres:"Dhrupad, medium-tempo Khayal (clap/khali vary by lineage)" },
 ];
 function vibhagStarts(t){const s=[];let m=1;for(const len of t.vibhag){s.push(m);m+=len;}return s;}
 function markAt(t,matra){const s=vibhagStarts(t);const i=s.indexOf(matra);return i===-1?"":t.marks[i];}
@@ -496,7 +502,7 @@ const MORE_TAALS=[
   {name:"Soolfakhta",matras:5},{name:"Yamuna",matras:5},{name:"Shashanka",matras:5.5},
   {name:"Dadra",matras:6,idx:11},{name:"Dakshinatya Rupak",matras:6},{name:"Sasthi",matras:6},
   {name:"Ardha Jai Taal",matras:6.5},{name:"Moghuli",matras:7},{name:"Pashto",matras:7},
-  {name:"Rupak",matras:7,idx:9},{name:"Saatva",matras:7},{name:"Teevra",matras:7},
+  {name:"Rupak",matras:7,idx:9},{name:"Saatva",matras:7},{name:"Teevra",matras:7,idx:12},
   {name:"Neel Taal",matras:7.5},{name:"Bhajani",matras:8},{name:"Jat Taal",matras:8},
   {name:"Keherwa",matras:8,idx:10},{name:"Rupakda / Rupakra",matras:8},
   {name:"Ardha Shikhar Taal",matras:8.5},{name:"Ashta Jhaptaal",matras:8.5},
@@ -505,7 +511,7 @@ const MORE_TAALS=[
   {name:"Soolfaak",matras:10},{name:"Sooltaal",matras:10,idx:6},{name:"Sardha Rupak",matras:10.5},
   {name:"Chartal-ki-Sawari",matras:11},{name:"Rudra Taal",matras:11},
   {name:"Ektaal",matras:12,idx:3},{name:"Chautaal",matras:12,idx:4},{name:"Jai Taal",matras:13},
-  {name:"Ada Chautaal",matras:14},{name:"Deepchandi",matras:14,idx:8},{name:"Dhamaar",matras:14,idx:7},
+  {name:"Ada Chautaal",matras:14,idx:13},{name:"Deepchandi",matras:14,idx:8},{name:"Dhamaar",matras:14,idx:7},
   {name:"Farodust / Firdost",matras:14},{name:"Jhoomra",matras:14,idx:2},
   {name:"Pancham Sawari",matras:15},{name:"Chachar",matras:16},{name:"Gajamukha",matras:16},
   {name:"Addha / Sitarkhani / Punjabi",matras:16},{name:"Teentaal",matras:16,idx:0},
