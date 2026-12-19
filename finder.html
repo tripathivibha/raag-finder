@@ -148,7 +148,7 @@
       <button id="reset">Reset</button>
       <span class="hint"><span class="statusdot" id="dot"></span><span id="status">idle</span></span>
     </div>
-    <p class="hint" style="margin:8px 0 0">Record a few seconds of sargam on your phone and upload it. Live mic is blocked inside shared pages, it works in the installable version.</p>
+    <p class="hint" style="margin:8px 0 0">Prefer live mic? Tap 🎤 Live mic and allow microphone access when your browser asks. No mic handy, or viewing an embedded preview? Record a few seconds of sargam on your phone and upload it instead.</p>
     <p class="hint warn" id="micnote" style="margin:8px 0 0;display:none"></p>
   </section>
 
@@ -767,6 +767,16 @@ function focusRaag(name){
   renderSongs(name);
 }
 
+// is this running inside a cross-origin iframe (e.g. an embedded claude.ai artifact preview)?
+var EMBEDDED=(function(){try{return window.top!==window.self;}catch(e){return true;}})();
+function micMsg(err){
+  var n=(err&&err.name)||"";
+  if(EMBEDDED) return "Live mic is turned off inside this embedded preview. Open Raag Finder on its own page (or install it to your home screen) for live singing, or just <b>upload a recording</b>.";
+  if(location.protocol!=="https:" && location.hostname!=="localhost") return "The microphone needs a secure (https) connection. Open the site over https, or <b>upload a recording</b>.";
+  if(n==="NotAllowedError"||n==="SecurityError") return "Microphone access is blocked. Allow the mic for this site in your browser settings, then tap Live mic again, or <b>upload a recording</b>.";
+  if(n==="NotFoundError"||n==="OverconstrainedError") return "No microphone was found. You can <b>upload a recording</b> instead.";
+  return "Couldn&#39;t start the mic ("+n+"). You can <b>upload a recording</b> instead.";
+}
 // mic loop
 async function startListen(){
   try{
@@ -780,8 +790,8 @@ async function startListen(){
     loop();
   }catch(err){
     $("micnote").style.display="block";
-    $("micnote").innerHTML="Live mic is blocked inside a shared claude.ai page ("+err.name+"). Please <b>Upload a recording</b>, or open the installable version for live singing.";
-    setStatus("mic blocked, use upload");
+    $("micnote").innerHTML=micMsg(err);
+    setStatus(EMBEDDED?"mic off in preview":"mic unavailable, use upload");
   }
 }
 function stopListen(){listening=false;if(rafId)cancelAnimationFrame(rafId);if(stream)stream.getTracks().forEach(t=>t.stop());if(audioCtx)audioCtx.close();$("listen").textContent="▶ Start listening";$("listen").classList.add("primary");setStatus("idle");}
@@ -845,7 +855,7 @@ $("tuneSa").addEventListener("click",async()=>{
     s.getTracks().forEach(t=>t.stop());ctx.close();
     if(got.length>5){got.sort((a,b)=>a-b);saHz=got[Math.floor(got.length/2)];$("saHz").textContent="Sa ≈ "+saHz.toFixed(1)+" Hz (tuned)";setStatus("Sa set to "+saHz.toFixed(1)+" Hz");}
     else{setStatus("didn't hear a steady Sa");}
-  }catch(err){$("micnote").style.display="block";$("micnote").innerHTML="Mic unavailable for tuning ("+err.name+"). Pick your Sa from the dropdown instead.";setStatus("mic blocked");}
+  }catch(err){$("micnote").style.display="block";$("micnote").innerHTML=micMsg(err)+" For tuning, you can also pick your Sa from the dropdown.";setStatus("mic unavailable");}
 });
 
 // test hook (used only by the build smoke-check): render a Bhimpalasi line and read the ranking
