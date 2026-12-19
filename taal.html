@@ -135,6 +135,7 @@
         <input id="tempo" type="range" min="30" max="200" value="60">
         <span class="pill" id="tempoVal">60 / min</span></div>
     </div>
+    <div class="meta" id="sndchk" style="margin-top:8px;min-height:1.1em;color:var(--sam)"></div>
     <p class="meta" style="margin-top:8px"><b>Tabla</b> plays real recorded strokes (LANDR) layered the player's way, Dha = Ge + Na, Dhin = Ge + Tun; <b>pakhawaj</b> taals use their own recorded strokes. Sam &amp; tali accented, <b>khali</b> lighter. The vibhajan above shows each lay's bols divided across the matras.</p>
   </section>
 
@@ -202,7 +203,7 @@ window.__SAMPLES={"tabla_ge":{"b64":"UklGRqY9AABXQVZFZm10IBAAAAABAAEAIlYAAESsAAA
     ready[name] = decode(s.b64).then(function(ab){ bufs[name]=ab; return ab; });
     return ready[name];
   }
-  function warm(){ ["tanpura","harmonium","tabla_ge","tabla_tun","tabla_na","tabla_te","tabla_tas","pakhawaj_ge","pakhawaj_ta","pakhawaj_na","pakhawaj_kat"].forEach(load); }
+  function warm(){ return Promise.all(["tanpura","harmonium","tabla_ge","tabla_tun","tabla_na","tabla_te","tabla_tas","pakhawaj_ge","pakhawaj_ta","pakhawaj_na","pakhawaj_kat"].map(load)); }
 
   // ---- harmonium: play a swara at freqHz for dur seconds. Picks the nearest
   //      sampled note so the repitch is tiny (no "chipmunk" timbre warp), and
@@ -720,14 +721,28 @@ function cycleAccent(ctx,when){
   _tone(ctx,when,1320,1320,0.13,0.085,"sine");
   _tone(ctx,when,1980,1980,0.09,0.045,"sine");
 }
+function sndStatus(){
+  var el=$("sndchk"); if(!el) return;
+  if(!window.SampleAudio){ el.textContent=""; return; }
+  var inst=instrumentOf(taal);
+  var key=inst==="pakhawaj"?"pakhawaj_ge":"tabla_tun";
+  var b=SampleAudio.ready(key);
+  el.textContent = b ? ("\u266A playing recorded "+inst+" strokes") : "\u266A synthesized fallback (strokes did not load)";
+}
 function play(){
   if(playing)return; playing=true; $("play").textContent="■ Stop"; $("play").classList.add("on");
   audioCtx=new (window.AudioContext||window.webkitAudioContext)();
   master=audioCtx.createDynamicsCompressor(); master.connect(audioCtx.destination);
   try{ if(audioCtx.state==="suspended") audioCtx.resume(); }catch(e){}
   try{ const _b=audioCtx.createBuffer(1,1,22050),_s=audioCtx.createBufferSource(); _s.buffer=_b; _s.connect(audioCtx.destination); _s.start(0); }catch(e){}  // iOS unlock (sync, in-gesture)
-  if(window.SampleAudio){ SampleAudio.useContext(audioCtx,master); SampleAudio.warm(); }
-  nextTime=audioCtx.currentTime+0.12; stepIdx=0; scheduler();
+  var _started=false;
+  function _go(){ if(_started||!playing)return; _started=true; nextTime=audioCtx.currentTime+0.12; stepIdx=0; scheduler(); sndStatus(); }
+  if(window.SampleAudio){
+    SampleAudio.useContext(audioCtx,master);
+    if($("sndchk")) $("sndchk").textContent="loading recorded strokes\u2026";
+    var _w=SampleAudio.warm();
+    if(_w&&_w.then){ _w.then(_go); setTimeout(_go,1800); } else { _go(); }
+  } else { _go(); }
 }
 function stop(){
   playing=false; $("play").textContent="▶ Play"; $("play").classList.remove("on");
@@ -735,6 +750,7 @@ function stop(){
   hiTimers.forEach(t=>clearTimeout(t)); hiTimers=[];
   document.querySelectorAll(".matra.hit").forEach(c=>c.classList.remove("hit"));
   if(audioCtx)audioCtx.close();
+  if($("sndchk")) $("sndchk").textContent="";
 }
 function scheduler(){
   if(!playing)return;
