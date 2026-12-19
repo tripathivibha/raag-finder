@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+<head>
+<!-- build 2026-12-19 -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#4635b1">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Travelogue">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-180.png">
+<title>A Short Travelogue · Raag Discovery</title>
+<style>
+:root{
+  --accent:#4635b1; --accent2:#6d5bd6; --ink:#1a1730; --muted:#6b6782;
+  --bg:#f6f4fb; --card:#ffffff; --line:#e7e3f3; --chip:#efeafc;
+  color-scheme:light dark;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --accent:#a99cff; --accent2:#8f7ff0; --ink:#eee9ff; --muted:#a29dc0;
+  --bg:#141222; --card:#1d1a30; --line:#2c2846; --chip:#272244;
+}}
+:root[data-theme="dark"]{
+  --accent:#a99cff; --accent2:#8f7ff0; --ink:#eee9ff; --muted:#a29dc0;
+  --bg:#141222; --card:#1d1a30; --line:#2c2846; --chip:#272244;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);
+  font:17px/1.7 "IBM Plex Sans",-apple-system,BlinkMacSystemFont,"Segoe UI",system-ui,sans-serif;
+  -webkit-font-smoothing:antialiased;}
+.wrap{max-width:40rem;margin:0 auto;padding:0 18px 72px}
+.home{display:inline-block;margin:20px 0 0;color:var(--accent2);text-decoration:none;font-size:.86rem;font-weight:600}
+header.top{padding:26px 0 6px}
+.eyebrow{letter-spacing:.22em;text-transform:uppercase;font-size:.72rem;color:var(--accent);font-weight:600}
+h1{font:600 clamp(2.1rem,6.5vw,3rem)/1.08 "Fraunces","Georgia",serif;margin:.16em 0 .1em;letter-spacing:-.01em}
+.build{font-size:.55em;opacity:.5;font-weight:400;letter-spacing:.02em}
+.kicker{color:var(--muted);font-size:1.02rem;margin:.3em 0 0}
+.story{margin:34px 0 0}
+.story p{margin:0;max-width:38rem}
+.story p.lead{font:500 1.28rem/1.5 "Fraunces","Georgia",serif;color:var(--ink)}
+.story p+ .sep{margin:26px 0}
+.sep{color:var(--accent2);opacity:.5;text-align:center;letter-spacing:.5em;font-size:.8rem;margin:26px 0}
+.end{margin:40px 0 0;padding-top:22px;border-top:1px solid var(--line)}
+.end .go{color:var(--muted);font-size:.95rem;margin:0 0 12px}
+.tools{display:flex;flex-wrap:wrap;gap:8px 16px}
+.tools a{color:var(--accent);text-decoration:none;font-weight:600;font-size:.95rem}
+footer{color:var(--muted);font-size:.8rem;margin-top:34px;line-height:1.6}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <a class="home" href="index.html">← Raag Discovery</a>
+  <header class="top">
+    <div class="eyebrow">Raag Discovery</div>
+    <h1>A short travelogue</h1>
+    <p class="kicker">How a restless sound travelled a thousand years, picked up accents, and ended up humming under this very page. Told lightly, the way these things are passed on.</p>
+  </header>
+
+  <div class="story">
+    <p class="lead">Every raag began as a sound someone couldn't quite hold onto. Generations of singers kept chasing it, and they gave the chase a name: raag, a colour for the mind.</p>
+    <div class="sep">• • •</div>
+    <p>A very long time ago a sage sat listening to the songs of villages and the songs of courts, and noticed they were different colours of one light. He wrote some of it down. That's about as close to a beginning as anyone can honestly point to.</p>
+    <div class="sep">• • •</div>
+    <p>Then travellers and rulers came over the northwestern passes, and the music of the north picked up their accent: Persian turns of phrase, new instruments, a different air at court. Slowly north and south drifted into two dialects of one mother tongue. They're still cousins. You can hear the family resemblance.</p>
+    <div class="sep">• • •</div>
+    <p>They say a poet at the Delhi court loved the music so much he split a drum in two and the tabla was born, then strung a new lute and called it the sitar. Historians raise an eyebrow at nearly all of it. But the stories clung to his name for seven hundred years, which tells you how badly people wanted them to be true.</p>
+    <div class="sep">• • •</div>
+    <p>The old court style was stern and upright, built to praise. Then singers let it daydream. They called the new way khayal, which just means imagination, and the music learned to wander off and find its way home by surprise. Imagination won. Most Hindustani singing today is its grandchild.</p>
+    <div class="sep">• • •</div>
+    <p>In the 1800s the British left a little French reed organ lying around. India was told, firmly, to despise it: too stiff, too foreign, no room to bend a note. India fell for it anyway. The national radio even banned it for thirty years. It lost. That organ is the sound humming under every page you're on.</p>
+    <div class="sep">• • •</div>
+    <p>A century ago a few stubborn men finally wrote the whole sprawling thing into tidy notebooks of scales and rules, which is the only reason an app like this can exist. Then the music packed a bag. A sitar turned up on a Beatles record, a raga slipped into a jazz solo, a film song carried a thousand-year-old scale into everyone's living room. Which brings you back to the front door here, where a tune you already know is quietly holding a raag's hand.</p>
+  </div>
+
+  <div class="end">
+    <p class="go">So go wander in.</p>
+    <div class="tools">
+      <a href="finder.html">Raag Finder →</a>
+      <a href="parichay.html">Raag Parichay →</a>
+      <a href="taal.html">Taal Lab →</a>
+      <a href="mastery.html">Raag Mastery →</a>
+    </div>
+  </div>
+
+  <footer>
+    Told lightly, and on purpose. A few of these are old stories more than settled history, and we've let them stay stories. The deeper, cited version lives in our notes as the research grows.
+  </footer>
+</div>
+</body>
+</html>
