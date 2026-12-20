@@ -28,7 +28,8 @@ Every raag (aaroh, avroh, pakad, vadi and samvadi, thaat), every taal theka, and
 - Film-song-by-raag listings: chandrakantha.com.
 - Harmonium samples: Freesound sound #330410 (CC0).
 - Tanpura samples: Freesound (used under each sound's own license).
-- Tabla and pakhawaj: individual strokes trimmed from the LANDR "Indian Percussion Series" sample packs, licensed by the project owner (used within the app, not redistributed as a pack).
+- Tabla: single strokes (Dha, Dhin, Dhi, Ge, Tin, Ta, Na, Ti, Ka) recorded by the project owner, Vibha Tripathi, on her own tabla. The remaining fast rolls are voiced by the nearest recorded stroke until their own recordings exist.
+- Pakhawaj: individual strokes trimmed from the LANDR "Indian Percussion Series" sample pack, licensed by the project owner (used within the app, not redistributed as a pack).
 
 ## Known gaps (it keeps growing)
 - A few raags have no song list yet, and bandishes are not yet added for the 19 most recently added raags.
@@ -36,7 +37,7 @@ Every raag (aaroh, avroh, pakad, vadi and samvadi, thaat), every taal theka, and
 - The travelogue is a light telling; a cited version is in progress in the project notes.
 
 ## Licensing note (please read before reusing the audio)
-The code is simple and free to learn from. The **audio samples carry their own licenses**: the harmonium is CC0, the tanpura is a Freesound sound used under its own license (so it may require attribution), and the tabla and pakhawaj strokes are trimmed from LANDR sample packs licensed by the project owner. The LANDR packs are licensed for use within a work, not for redistribution as a sample pack, so the raw packs are not in this repository and only short trimmed one-shots are embedded. Confirm each sample's license (and keep the attributions above) before reusing the audio or using any of it commercially.
+The code is simple and free to learn from. The **audio samples carry their own licenses**: the harmonium is CC0, the tanpura is a Freesound sound used under its own license (so it may require attribution), the tabla strokes were recorded by the project owner on her own tabla, and the pakhawaj strokes are trimmed from a LANDR sample pack licensed by the project owner. The LANDR pack is licensed for use within a work, not for redistribution as a sample pack, so the raw pack is not in this repository and only short trimmed one-shots are embedded. Confirm each sample's license (and keep the attributions above) before reusing the audio or using any of it commercially.
 
 ## License
 Code: add your choice (MIT is a common, permissive option). Audio: governed by the sample licenses noted above, not by the code license.
